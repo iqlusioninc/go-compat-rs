@@ -9,7 +9,7 @@ in [conformance](conformance) record reference results for the Rust tests.
 | [`go-compat-json`](crates/json) | Scanning JSON, preserving duplicate fields and number spellings, and matching Go's encoded bytes | Go 1.26.10 `encoding/json` with `GOEXPERIMENT=nojsonv2` |
 | [`go-compat-gc`](crates/gc) | Matching compiled float64 conversions to int64 and uint64, including out-of-range values | Go 1.26.10 gc on amd64 (`v1`) and arm64 (`v8.0`) |
 | [`go-compat-strconv`](crates/strconv) | Parsing booleans and fixed-width integers with Go error text and overflow behavior | Go 1.26.10 `strconv.ParseBool`, `strconv.ParseInt`, `ParseUint` and `Atoi` |
-| [`go-compat-strings`](crates/strings) | Preserving arbitrary string bytes, quoting, and applying Unicode simple folding and uppercase | Go 1.26.10, Unicode 15.0.0 |
+| [`go-compat-strings`](crates/strings) | Preserving arbitrary bytes, quoting strings, and applying Go Unicode categories and case mappings | Go 1.26.10, Unicode 15.0.0 |
 | [`go-compat-big`](crates/big) | Parsing integer literals with inferred or decimal bases and an optional significant digit limit | Go 1.26.10 `math/big.Int.SetString` |
 | [`go-compat-binary`](crates/binary) | Reading and writing 64-bit varints with Go's byte counts and overflow handling | Go 1.26.10 `encoding/binary` |
 | [`go-compat-base64`](crates/base64) | Decoding padded and raw standard and URL base64, including strict mode, partial results and byte offsets | Go 1.26.10 `encoding/base64` |
@@ -181,7 +181,12 @@ Go-style string literals, `quote_bytes` accepts a byte slice directly.
 `uppercase_bytes` applies simple uppercase directly to raw bytes.
 `trim_space_bytes` returns a borrowed slice with leading and trailing Go
 whitespace removed, preserving any invalid UTF-8 inside. The string crate
-compares its trimming, folding, uppercase and print behavior with Go in CI.
+compares its trimming, classification, folding, uppercase and print behavior with Go in CI.
+
+Use `go_compat_strings::is_letter`, `is_digit` and `is_space` on Rust
+characters to match Go's Unicode 15.0.0 classifications. `is_letter` uses
+the Unicode Letter category in place of Rust's `char::is_alphabetic`.
+`is_digit` uses the decimal digit category in place of `char::is_numeric`.
 
 ## Escape one URL component
 

@@ -18,6 +18,8 @@ go run conformance/strconv/main.go -bool | cmp - crates/strconv/tests/fixtures/b
 go run conformance/strings/main.go | cmp - crates/strings/tests/fixtures/go.tsv
 go run conformance/strings/main.go --trimspace | cmp - crates/strings/tests/fixtures/trimspace.tsv
 go run conformance/strings/main.go --space-runes | cmp - crates/strings/tests/fixtures/space-runes.tsv
+go run conformance/strings/main.go --category-tables | cmp - crates/strings/src/categories.rs
+go run conformance/strings/main.go --category-runes | cmp - crates/strings/tests/fixtures/category-runes.tsv
 go run conformance/strings/main.go --tables | cmp - crates/strings/src/fold.rs
 go run conformance/strings/main.go --upper-table | cmp - crates/strings/src/upper.rs
 go run conformance/strings/main.go --upper-runes | cmp - crates/strings/tests/fixtures/upper-runes.tsv
