@@ -1,0 +1,7 @@
+The parser and formatter in src/lib.rs are adapted from Go 1.26.10 standard
+library src/time/format.go and src/time/time.go. The Rust implementation also
+builds on the existing duration implementations in cosmos-sdk-rs
+(crates/types/src/time/duration.rs) and Celestia (crates/tier-4-runtime/fibre-server/src/godur.rs
+and crates/tier-3-app-modules/sdk/src/time.rs).
+
+The full upstream Go license is retained in LICENSE-GO.

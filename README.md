@@ -10,8 +10,9 @@ in [conformance](conformance) record reference results for the Rust tests.
 | [`go-compat-gc`](crates/gc) | Matching compiled float64 conversions to int64 and uint64, including out-of-range values | Go 1.26.10 gc on amd64, `GOAMD64=v1` |
 | [`go-compat-strings`](crates/strings) | Preserving arbitrary string bytes, quoting, and comparing strings with Unicode simple folding | Go 1.26.10, Unicode 15.0.0 |
 | [`go-compat-big`](crates/big) | Parsing integer literals with inferred or decimal bases and an optional significant digit limit | Go 1.26.10 `math/big.Int.SetString` |
+| [`go-compat-time`](crates/time) | Parsing signed durations from text or raw bytes and formatting nanoseconds | Go 1.26.10 `time.ParseDuration` and `time.Duration.String` |
 
-All crates support `no_std`. JSON, strings and integer parsing need `alloc`. The compiler crate has no
+All crates support `no_std`. JSON, strings, durations and integer parsing need `alloc`. The compiler crate has no
 dependencies. The workspace targets Rust 1.88 or newer and is available
 as a Git dependency.
 
