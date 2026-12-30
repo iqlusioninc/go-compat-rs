@@ -22,3 +22,8 @@ case sensitivity, `equal_fold` reads the runes of each input in order.
 Go's `strings.ToUpper` directly to arbitrary bytes and returns UTF-8.
 For example, each invalid byte yields U+FFFD and `Straße` becomes
 `STRAßE`. The `to_uppercase` function accepts and returns a carrier.
+
+`trim_space_bytes` applies Go's `strings.TrimSpace` to raw bytes and returns
+a borrowed subslice. Invalid UTF-8 bytes are preserved and act as non-space
+runes, matching Go's one-byte `RuneError` decoding. `trim_space` applies the
+same exact Unicode whitespace set to the lossless Go string carrier.

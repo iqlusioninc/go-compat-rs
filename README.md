@@ -117,8 +117,9 @@ Go strings can contain invalid UTF-8. Call `from_go_bytes` when a Rust API
 requires a string and `to_go_bytes` to recover the original bytes. For
 Go-style string literals, `quote_bytes` accepts a byte slice directly.
 `uppercase_bytes` applies simple uppercase directly to raw bytes.
-The string crate regenerates its fold, uppercase and print tables from
-Go in CI.
+`trim_space_bytes` returns a borrowed slice with leading and trailing Go
+whitespace removed, preserving any invalid UTF-8 inside. The string crate
+compares its trimming, folding, uppercase and print behavior with Go in CI.
 
 ## Escape one URL component
 

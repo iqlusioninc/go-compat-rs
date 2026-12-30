@@ -395,7 +395,64 @@ pub fn quote_bytes(bytes: &[u8]) -> String {
 /// and R chars are not space, like Go's `RuneError`).
 #[must_use]
 pub fn is_blank(s: &str) -> bool {
-    s.trim().is_empty()
+    trim_space(s).is_empty()
+}
+
+/// Go's `strings.TrimSpace` on the lossless Go string carrier.
+///
+/// For raw Go string bytes, use [`trim_space_bytes`].
+#[must_use]
+pub fn trim_space(s: &str) -> &str {
+    s.trim_matches(is_go_space)
+}
+
+/// Go's `strings.TrimSpace` on raw Go string bytes.
+///
+/// The returned slice borrows the input and preserves every byte inside the
+/// trimmed range, including malformed UTF-8. Invalid bytes decode as
+/// `utf8.RuneError` in Go and therefore are never whitespace.
+#[must_use]
+pub fn trim_space_bytes(bytes: &[u8]) -> &[u8] {
+    let mut start = None;
+    let mut end = 0;
+    let mut offset = 0;
+
+    for chunk in bytes.utf8_chunks() {
+        for rune in chunk.valid().chars() {
+            let next = offset + rune.len_utf8();
+            if !is_go_space(rune) {
+                start.get_or_insert(offset);
+                end = next;
+            }
+            offset = next;
+        }
+
+        let invalid = chunk.invalid();
+        if !invalid.is_empty() {
+            start.get_or_insert(offset);
+            offset += invalid.len();
+            end = offset;
+        }
+    }
+
+    start.map_or(&bytes[bytes.len()..], |start| &bytes[start..end])
+}
+
+fn is_go_space(rune: char) -> bool {
+    matches!(
+        rune,
+        '\u{0009}'..='\u{000d}'
+            | '\u{0020}'
+            | '\u{0085}'
+            | '\u{00a0}'
+            | '\u{1680}'
+            | '\u{2000}'..='\u{200a}'
+            | '\u{2028}'
+            | '\u{2029}'
+            | '\u{202f}'
+            | '\u{205f}'
+            | '\u{3000}'
+    )
 }
 
 #[cfg(test)]
