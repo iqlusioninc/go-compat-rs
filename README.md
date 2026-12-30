@@ -7,7 +7,7 @@ in [conformance](conformance) record reference results for the Rust tests.
 | Crate | Use it for | Reference |
 | --- | --- | --- |
 | [`go-compat-json`](crates/json) | Scanning JSON, preserving duplicate fields and number spellings, and matching Go's encoded bytes | Go 1.26.10 `encoding/json` with `GOEXPERIMENT=nojsonv2` |
-| [`go-compat-gc`](crates/gc) | Matching compiled float64 conversions to int64 and uint64, including out-of-range values | Go 1.26.10 gc on amd64, `GOAMD64=v1` |
+| [`go-compat-gc`](crates/gc) | Matching compiled float64 conversions to int64 and uint64, including out-of-range values | Go 1.26.10 gc on amd64 (`v1`) and arm64 (`v8.0`) |
 | [`go-compat-strconv`](crates/strconv) | Parsing integer literals with signed and unsigned bounds, saturation and Go error text | Go 1.26.10 `strconv.ParseInt`, `ParseUint` and `Atoi` |
 | [`go-compat-strings`](crates/strings) | Preserving arbitrary string bytes, quoting, and applying Unicode simple folding and uppercase | Go 1.26.10, Unicode 15.0.0 |
 | [`go-compat-big`](crates/big) | Parsing integer literals with inferred or decimal bases and an optional significant digit limit | Go 1.26.10 `math/big.Int.SetString` |
@@ -121,24 +121,29 @@ Go in CI.
 
 ## Choose the compiler target explicitly
 
-`go_compat_gc::amd64` models conversions of values at run time. The
-result depends on the selected Go target even when you compile the Rust
-caller for another architecture. Constant evaluation and other Go
-compiler targets are outside this API.
+Choose the module that matches the Go program you need to reproduce.
+Both modules run on any supported Rust target. They model run-time
+conversions. Go constant evaluation follows separate rules.
 
 ```rust
-use go_compat_gc::amd64::{f64_to_i64, f64_to_u64};
+use go_compat_gc::{amd64, arm64};
 
-assert_eq!(f64_to_u64(-1.0), u64::MAX);
-assert_eq!(f64_to_i64(f64::INFINITY), i64::MIN);
+assert_eq!(amd64::f64_to_u64(-1.0), u64::MAX);
+assert_eq!(arm64::f64_to_u64(-1.0), 0);
+assert_eq!(amd64::f64_to_i64(f64::INFINITY), i64::MIN);
+assert_eq!(arm64::f64_to_i64(f64::INFINITY), i64::MAX);
 ```
+
+The [compiler comparisons](conformance/gc) cover both targets at the
+signed and unsigned limits, infinities, NaNs and subnormal inputs.
 
 ## Verify the implementations
 
 `cargo test --workspace --all-features --locked` runs the fixture comparisons once the Rust
 dependencies are available. On amd64, `bash conformance/check.sh` also
-runs the pinned Go toolchain and compares its output with every reference
-file. It leaves the checked-in files intact.
+runs the pinned Go toolchain and checks the amd64 and portable fixtures.
+A separate arm64 job regenerates the arm64 compiler results. Neither job
+overwrites the checked-in files.
 
 CI also compiles all library features for a bare-metal ARM target.
 To repeat that check with Rust 1.88, run the following commands.

@@ -13,10 +13,11 @@ import (
 func convert(x float64) (int64, uint64) { return int64(x), uint64(x) }
 
 func main() {
+	target := flag.String("target", "amd64", "required Go compiler architecture")
 	extra := flag.Uint("extra", 0, "additional deterministic bit patterns")
 	flag.Parse()
-	if runtime.GOARCH != "amd64" || runtime.Compiler != "gc" {
-		panic("these fixtures require gc on amd64")
+	if (*target != "amd64" && *target != "arm64") || runtime.GOARCH != *target || runtime.Compiler != "gc" {
+		panic("run the gc oracle on the requested amd64 or arm64 target")
 	}
 	seen := map[uint64]bool{}
 	fmt.Println("bits\tint64\tuint64")

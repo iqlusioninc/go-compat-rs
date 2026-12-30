@@ -50,3 +50,44 @@ pub mod amd64 {
         }
     }
 }
+
+/// Go 1.26 gc on arm64 with `GOARM64=v8.0`.
+///
+/// The signed and unsigned instructions truncate in-range inputs toward
+/// zero, saturate on overflow and return zero for NaNs. Rust's saturating
+/// float-to-integer casts implement those rules on every Rust target.
+pub mod arm64 {
+    /// Convert a run-time Go float64 to int64.
+    ///
+    /// ```
+    /// use go_compat_gc::arm64::f64_to_i64;
+    /// assert_eq!(f64_to_i64(-3.75), -3);
+    /// assert_eq!(f64_to_i64(f64::INFINITY), i64::MAX);
+    /// assert_eq!(f64_to_i64(f64::NAN), 0);
+    /// ```
+    #[must_use]
+    #[expect(
+        clippy::cast_possible_truncation,
+        reason = "gc on arm64 truncates and saturates like Rust"
+    )]
+    pub fn f64_to_i64(value: f64) -> i64 {
+        value as i64
+    }
+
+    /// Convert a run-time Go float64 to uint64.
+    ///
+    /// ```
+    /// use go_compat_gc::arm64::f64_to_u64;
+    /// assert_eq!(f64_to_u64(-1.0), 0);
+    /// assert_eq!(f64_to_u64(f64::INFINITY), u64::MAX);
+    /// ```
+    #[must_use]
+    #[expect(
+        clippy::cast_possible_truncation,
+        clippy::cast_sign_loss,
+        reason = "arm64 gc truncates fractions and saturates negative inputs to zero"
+    )]
+    pub fn f64_to_u64(value: f64) -> u64 {
+        value as u64
+    }
+}
