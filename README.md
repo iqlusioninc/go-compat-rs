@@ -12,14 +12,15 @@ in [conformance](conformance) record reference results for the Rust tests.
 | [`go-compat-strings`](crates/strings) | Preserving arbitrary string bytes, quoting, and applying Unicode simple folding and uppercase | Go 1.26.10, Unicode 15.0.0 |
 | [`go-compat-big`](crates/big) | Parsing integer literals with inferred or decimal bases and an optional significant digit limit | Go 1.26.10 `math/big.Int.SetString` |
 | [`go-compat-binary`](crates/binary) | Reading and writing 64-bit varints with Go's byte counts and overflow handling | Go 1.26.10 `encoding/binary` |
+| [`go-compat-base64`](crates/base64) | Decoding padded and raw standard and URL base64, including strict mode, partial results and byte offsets | Go 1.26.10 `encoding/base64` |
 | [`go-compat-hex`](crates/hex) | Validating hex bytes or decoding with a partial result and Go's first error | Go 1.26.10 `encoding/hex` |
 | [`go-compat-net`](crates/net) | Splitting a host and port into borrowed text or raw bytes with Go diagnostics | Go 1.26.10 `net.SplitHostPort` |
 | [`go-compat-url`](crates/url) | Escaping path segments and query components and decoding them into raw bytes | Go 1.26.10 `net/url` |
 | [`go-compat-time`](crates/time) | Parsing signed durations and RFC 3339 timestamps and formatting UTC instants | Go 1.26.10 `time.ParseDuration`, `time.Parse`, `time.Time.Format` and `String` |
 
 All crates support `no_std`. JSON, strings, time formatting, URL encoding,
-hex decoding, arbitrary precision integers and formatting `strconv` errors
-need `alloc`. The compiler, binary, net and hex crates have no dependencies.
+base64 and hex decoding, arbitrary precision integers and formatting `strconv` errors
+need `alloc`. The compiler, binary, net, base64 and hex crates have no runtime dependencies.
 The workspace targets Rust 1.88 or newer and is available as a Git dependency.
 
 ## Try it in a Rust project
@@ -99,6 +100,15 @@ quoted numbers, and error ordering. A `Type::TextMethod` callback can
 interpret a field whose Go unmarshaler first reads a fresh string.
 The [struct comparison](conformance/json/structs) shows the supported
 methods and how to regenerate both sets of examples.
+
+## Decode base64
+
+Choose the alphabet and padding required by the protocol. For Go JSON
+byte strings use `go_compat_base64::STD`. A URL field may instead call
+for `URL`, `RAW_URL` or `RAW_STD`. Calling `strict()` rejects nonzero
+unused bits. Even in strict mode, carriage returns and newlines are
+ignored and still count toward error offsets. The [reference cases](conformance/base64)
+cover all eight combinations and the bytes returned on failure.
 
 ## Handle malformed hex
 
