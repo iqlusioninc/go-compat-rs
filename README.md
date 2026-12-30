@@ -1,15 +1,16 @@
 # go-compat-rs
 
 Rust libraries for programs that need to reproduce specific Go behavior.
-Both crates work without a Go runtime or an FFI boundary. The Go programs
+The crates work without a Go runtime or an FFI boundary. The Go programs
 in [conformance](conformance) record reference results for the Rust tests.
 
 | Crate | Use it for | Reference |
 | --- | --- | --- |
 | [`go-compat-json`](crates/json) | Scanning JSON, preserving duplicate fields and number spellings, and matching Go's encoded bytes | Go 1.26.10 `encoding/json` with `GOEXPERIMENT=nojsonv2` |
 | [`go-compat-gc`](crates/gc) | Matching compiled float64 conversions to int64 and uint64, including out-of-range values | Go 1.26.10 gc on amd64, `GOAMD64=v1` |
+| [go-compat-strings](crates/strings) | Preserving arbitrary string bytes, quoting, and comparing strings with Unicode simple folding | Go 1.26.10, Unicode 15.0.0 |
 
-Both crates support `no_std`. JSON needs `alloc`. The compiler crate has no
+All crates support `no_std`. JSON and strings need `alloc`. The compiler crate has no
 dependencies. The workspace targets Rust 1.88 or newer and is available
 as a Git dependency.
 
@@ -32,6 +33,13 @@ For raw Go string bytes, `encode_string` writes one replacement escape
 per invalid byte. To find a single document in a stream, `decode::first_value`
 returns its span. The [JSON comparison guide](conformance/json/README.md)
 covers field matching, byte slices, syntax errors and number formatting.
+
+## Preserve arbitrary bytes
+
+Go strings can contain invalid UTF-8. Call `from_go_bytes` when a Rust API
+requires a string and `to_go_bytes` to recover the original bytes. For
+Go-style string literals, `quote_bytes` accepts a byte slice directly.
+The string crate regenerates its fold and print tables from Go in CI.
 
 ## Choose the compiler target explicitly
 
