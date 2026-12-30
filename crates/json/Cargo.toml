@@ -16,3 +16,26 @@ zmij = { version = "1", default-features = false }
 
 [dev-dependencies]
 hex = "0.4"
+
+[features]
+structs = ["dep:base64", "dep:go-compat-strings", "dep:serde_json"]
+
+[dependencies.base64]
+version = "0.22"
+default-features = false
+features = ["alloc"]
+optional = true
+
+[dependencies.go-compat-strings]
+path = "../strings"
+optional = true
+
+[dependencies.serde_json]
+version = "1"
+default-features = false
+features = ["alloc"]
+optional = true
+
+[[test]]
+name = "structs"
+required-features = ["structs"]

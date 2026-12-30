@@ -1,0 +1,16 @@
+{}	ok	{"code":null,"enabled":false,"rows":[]}
+{"code":null}	ok	{"code":"code:","enabled":false,"rows":[]}
+{"code":""}	ok	{"code":"code:","enabled":false,"rows":[]}
+{"code":"ab"}	ok	{"code":"code:ab","enabled":false,"rows":[]}
+{"code":"\u00e9\ud800"}	ok	{"code":"code:é�","enabled":false,"rows":[]}
+{"code":"ab","CODE":"cd"}	ok	{"code":"code:cd","enabled":false,"rows":[]}
+{"code":"ab","code":null}	ok	{"code":"code:","enabled":false,"rows":[]}
+{"code":123,"code":"valid"}	err	json: cannot unmarshal number into Go struct field Request.code of type string
+{"code":{"value":"abc"}}	err	json: cannot unmarshal object into Go struct field Request.code of type string
+{"enabled":1,"code":"ab"}	err	json: cannot unmarshal number into Go struct field Request.enabled of type bool
+{"enabled":1,"code":"reject"}	err	rejected code
+{"code":"reject","enabled":1}	err	rejected code
+{"rows":[{"label":"a"}],"rows":[{"count":1}]}	ok	{"code":null,"enabled":false,"rows":[{"label":"","count":1}]}
+{"rows":[{"label":"a"}],"rows":null}	ok	{"code":null,"enabled":false,"rows":[]}
+{"rows":[{"count":-1}],"code":"reject"}	err	json: cannot unmarshal number -1 into Go struct field Request.rows.count of type uint32
+{"rows":[{"label":false}]}	err	json: cannot unmarshal bool into Go struct field Request.rows.label of type string

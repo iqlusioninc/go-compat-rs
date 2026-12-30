@@ -15,3 +15,5 @@ go run conformance/json/main.go | cmp - crates/json/tests/fixtures/go.tsv
 for topic in bytes fields float normalize scan; do
     go run "conformance/json/$topic/main.go" | cmp - "crates/json/tests/fixtures/$topic.tsv"
 done
+go run conformance/json/structs/main.go | cmp - crates/json/tests/fixtures/structs.tsv
+go run conformance/json/structs/main.go --methods | cmp - crates/json/tests/fixtures/struct-methods.tsv

@@ -1,0 +1,47 @@
+{}	ok	{"account":null,"custom":null,"data":null,"enabled":false,"items":[],"limit":0,"sequence":0}
+null	ok	{"account":null,"custom":null,"data":null,"enabled":false,"items":[],"limit":0,"sequence":0}
+{"unknown":{"member":[true,1,"two"]}}	ok	{"account":null,"custom":null,"data":null,"enabled":false,"items":[],"limit":0,"sequence":0}
+{"account":null,"custom":null}	ok	{"account":null,"custom":"bnVsbA==","data":null,"enabled":false,"items":[],"limit":0,"sequence":0}
+{"account":{"label":"one","count":1},"ACCOUNT":{"label":null,"count":2}}	ok	{"account":{"label":"one","count":2},"custom":null,"data":null,"enabled":false,"items":[],"limit":0,"sequence":0}
+{"account":{"label":"one","count":1},"account":null,"account":{"count":3}}	ok	{"account":{"label":"","count":3},"custom":null,"data":null,"enabled":false,"items":[],"limit":0,"sequence":0}
+{"enabled":true,"ENABLED":null,"limit":18446744073709551615,"sequence":"123"}	ok	{"account":null,"custom":null,"data":null,"enabled":true,"items":[],"limit":18446744073709551615,"sequence":123}
+{"sequence":"7","sequence":null}	ok	{"account":null,"custom":null,"data":null,"enabled":false,"items":[],"limit":0,"sequence":7}
+{"items":[{"label":"a","count":2},{"label":"b"}],"items":[{"count":1}],"items":[{},{}]}	ok	{"account":null,"custom":null,"data":null,"enabled":false,"items":[{"label":"a","count":1},{"label":"b","count":0}],"limit":0,"sequence":0}
+{"items":[{"label":"a"}],"items":[],"items":[{}]}	ok	{"account":null,"custom":null,"data":null,"enabled":false,"items":[{"label":"","count":0}],"limit":0,"sequence":0}
+{"items":[{"label":"a"}],"items":null,"items":[{}]}	ok	{"account":null,"custom":null,"data":null,"enabled":false,"items":[{"label":"","count":0}],"limit":0,"sequence":0}
+{"items":[null,{},{"count":3}]}	ok	{"account":null,"custom":null,"data":null,"enabled":false,"items":[{"label":"","count":0},{"label":"","count":0},{"label":"","count":3}],"limit":0,"sequence":0}
+{"data":"A\rR=\n="}	ok	{"account":null,"custom":null,"data":"AQ==","enabled":false,"items":[],"limit":0,"sequence":0}
+{"data":[1,2,3],"data":[null,9]}	ok	{"account":null,"custom":null,"data":"AQk=","enabled":false,"items":[],"limit":0,"sequence":0}
+{"data":[0,255],"data":null}	ok	{"account":null,"custom":null,"data":null,"enabled":false,"items":[],"limit":0,"sequence":0}
+{"data":[]}	ok	{"account":null,"custom":null,"data":"","enabled":false,"items":[],"limit":0,"sequence":0}
+{"custom":  { "x" : 3, "x": 2, "html":"<>" } }	ok	{"account":null,"custom":"eyAieCIgOiAzLCAieCI6IDIsICJodG1sIjoiPD4iIH0=","data":null,"enabled":false,"items":[],"limit":0,"sequence":0}
+{"custom":"old","CUSTOM":[ 0.1, 10.0 ]}	ok	{"account":null,"custom":"WyAwLjEsIDEwLjAgXQ==","data":null,"enabled":false,"items":[],"limit":0,"sequence":0}
+{"account":{"label":5}}	err	json: cannot unmarshal number into Go struct field Item.account.label of type string
+{"items":[{"count":4294967296}]}	err	json: cannot unmarshal number 4294967296 into Go struct field Item.items.count of type uint32
+{"account":false}	err	json: cannot unmarshal bool into Go struct field Message.account of type main.Item
+{"account":{"count":null},"items":"bad"}	err	json: cannot unmarshal string into Go struct field Message.items of type []main.Item
+{"enabled":2,"limit":"1"}	err	json: cannot unmarshal number into Go struct field Message.enabled of type bool
+{"account":{"count":"1"},"enabled":1}	err	json: cannot unmarshal string into Go struct field Item.account.count of type uint32
+{"enabled":2,"sequence":"\""}	err	json: invalid use of ,string struct tag, trying to unmarshal "\"" into uint64
+{"enabled":2,"sequence":"\"value\""}	err	json: cannot unmarshal number into Go struct field Message.enabled of type bool
+{"enabled":2,"sequence":"\"value\" "}	err	json: invalid use of ,string struct tag, trying to unmarshal "\"value\" " into uint64
+{"enabled":2,"sequence":"\"\\a\""}	err	json: invalid use of ,string struct tag, trying to unmarshal "\"\\a\"" into uint64
+{"enabled":2,"sequence":"\"\\'\""}	err	json: cannot unmarshal number into Go struct field Message.enabled of type bool
+{"enabled":2,"sequence":"\"unterminated"}	err	json: invalid use of ,string struct tag, trying to unmarshal "\"unterminated" into uint64
+{"enabled":2,"sequence":"\"\\uD800\""}	err	json: cannot unmarshal number into Go struct field Message.enabled of type bool
+{"enabled":2,"sequence":"nl"}	err	json: cannot unmarshal number into Go struct field Message.enabled of type bool
+{"enabled":2,"sequence":"false"}	err	json: cannot unmarshal number into Go struct field Message.enabled of type bool
+{"enabled":2,"sequence":"@"}	err	json: invalid use of ,string struct tag, trying to unmarshal "@" into uint64
+{"enabled":2,"sequence":"\"\u0007\""}	err	json: invalid use of ,string struct tag, trying to unmarshal "\"\a\"" into uint64
+{"sequence":"no"}	err	json: invalid use of ,string struct tag, trying to unmarshal "no" into uint64
+{"sequence":"-1"}	err	json: cannot unmarshal number -1 into Go struct field Message.sequence of type uint64
+{"sequence":1}	err	json: invalid use of ,string struct tag, trying to unmarshal unquoted value into uint64
+{"limit":18446744073709551616}	err	json: cannot unmarshal number 18446744073709551616 into Go struct field Message.limit of type uint64
+{"data":"A\rQ=\nZ"}	err	illegal base64 data at input byte 4
+{"data":[256]}	err	json: cannot unmarshal number 256 into Go struct field Message.data of type uint8
+{"data":[0,"wrong"]}	err	json: cannot unmarshal string into Go struct field Message.data of type uint8
+{"data":[1.5]}	err	json: cannot unmarshal number 1.5 into Go struct field Message.data of type uint8
+{"limit":1e3}	err	json: cannot unmarshal number 1e3 into Go struct field Message.limit of type uint64
+{"ACCOUNT":{"COUNT":"1"}}	err	json: cannot unmarshal string into Go struct field Item.account.count of type uint32
+[]	err	json: cannot unmarshal array into Go value of type main.Message
+{"items":[{"label":true}],"custom":false}	err	json: cannot unmarshal bool into Go struct field Item.items.label of type string
