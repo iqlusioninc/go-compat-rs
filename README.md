@@ -30,7 +30,7 @@ that shared types come from a single copy of each crate.
 
 ```toml
 [dependencies]
-go-compat-json = { git = "https://github.com/iqlusioninc/go-compat-rs", rev = "72ce21a04e5753a4b1ab186992e528eed15e280e" }
+go-compat-json = { git = "https://github.com/iqlusioninc/go-compat-rs", rev = "bacf962b3c558a5d616cd61d27a9183e49f1c22b" }
 ```
 
 Save the following as `src/main.rs` and run `cargo run`. Building a
@@ -44,6 +44,41 @@ fn main() -> Result<(), String> {
     Ok(())
 }
 ```
+
+## Parse query values with Go rules
+
+This standalone example combines three crates. Add them under
+`[dependencies]` in a Rust 2024 project and run the example as `src/main.rs`.
+
+```toml
+go-compat-strconv = { git = "https://github.com/iqlusioninc/go-compat-rs", rev = "bacf962b3c558a5d616cd61d27a9183e49f1c22b" }
+go-compat-time = { git = "https://github.com/iqlusioninc/go-compat-rs", rev = "bacf962b3c558a5d616cd61d27a9183e49f1c22b" }
+go-compat-url = { git = "https://github.com/iqlusioninc/go-compat-rs", rev = "bacf962b3c558a5d616cd61d27a9183e49f1c22b" }
+```
+
+```rust
+fn main() -> Result<(), String> {
+    use go_compat_strconv::parse_uint;
+    use go_compat_time::parse_rfc3339_nano;
+    use go_compat_url::query_unescape;
+
+    let count = query_unescape(b"0x_2a").map_err(|e| e.to_string())?;
+    assert_eq!(parse_uint(&count, 0, 64), Ok(42));
+
+    let timestamp = query_unescape(b"1970-01-01T1:00:00,125%2B01:00")
+        .map_err(|e| e.to_string())?;
+    assert_eq!(parse_rfc3339_nano(&timestamp), Some((0, 125_000_000)));
+
+    // A literal plus in a query is a space. The offset must use %2B.
+    let other = query_unescape(b"1970-01-01T1:00:00,125+01:00")
+        .map_err(|e| e.to_string())?;
+    assert_eq!(parse_rfc3339_nano(&other), None);
+    Ok(())
+}
+```
+
+Use the base specified by the protocol. Here base zero accepts a Go
+hex literal with an underscore. A decimal field should use base ten.
 
 ## Choose the representation before decoding
 
