@@ -1,4 +1,4 @@
-// Record integer strconv behavior with Go 1.26.10 on amd64.
+// Record boolean and integer strconv behavior with Go 1.26.10 on amd64.
 package main
 
 import (
@@ -18,12 +18,34 @@ type integerCase struct {
 func main() {
 	all := flag.Bool("all-widths", false, "check boundaries across all valid bit sizes")
 	native := flag.Bool("native-atoi", false, "only print Atoi rows for this target")
+	boolean := flag.Bool("bool", false, "record ParseBool inputs and diagnostics")
 	flag.Parse()
 	if *native {
 		atoiCases(true)
 		return
 	}
 	fmt.Println("operation\tbit_size\tbase\tinput_hex\tvalue\tstatus\tdiagnostic")
+	if *boolean {
+		// Enumerate every casing, including invalid mixed-case spellings.
+		for _, word := range []string{"false", "true"} {
+			for mask := 0; mask < 1<<len(word); mask++ {
+				input := []byte(word)
+				for index := range input {
+					if mask&(1<<index) != 0 {
+						input[index] -= 'a' - 'A'
+					}
+				}
+				boolCase(string(input))
+			}
+		}
+		for value := 0; value <= 255; value++ {
+			boolCase(string([]byte{byte(value)}))
+		}
+		for _, input := range []string{"", " true", "false ", "true\n", "01", "+1", "yes", "No", "ON", "off", "null", "０", "trüe", "t\x00", "\xc3", "False\xff"} {
+			boolCase(input)
+		}
+		return
+	}
 	if *all {
 		boundaries()
 		return
@@ -127,6 +149,11 @@ func integers(base int, tc integerCase) {
 	row("ParseUint", base, tc.bits, tc.input, strconv.FormatUint(u, 10), err)
 	i, err := strconv.ParseInt(tc.input, base, tc.bits)
 	row("ParseInt", base, tc.bits, tc.input, strconv.FormatInt(i, 10), err)
+}
+
+func boolCase(input string) {
+	value, err := strconv.ParseBool(input)
+	row("ParseBool", 0, 0, input, strconv.FormatBool(value), err)
 }
 
 func row(operation string, base, bits int, input, value string, err error) {

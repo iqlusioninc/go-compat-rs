@@ -14,6 +14,7 @@ go run conformance/gc/main.go | cmp - crates/gc/tests/fixtures/amd64.tsv
 go run conformance/hex/main.go | cmp - crates/hex/tests/fixtures/decode.tsv
 go run conformance/net/main.go | cmp - crates/net/tests/fixtures/host-port.tsv
 go run conformance/strconv/main.go | cmp - crates/strconv/tests/fixtures/integers.tsv
+go run conformance/strconv/main.go -bool | cmp - crates/strconv/tests/fixtures/booleans.tsv
 go run conformance/strings/main.go | cmp - crates/strings/tests/fixtures/go.tsv
 go run conformance/strings/main.go --trimspace | cmp - crates/strings/tests/fixtures/trimspace.tsv
 go run conformance/strings/main.go --space-runes | cmp - crates/strings/tests/fixtures/space-runes.tsv

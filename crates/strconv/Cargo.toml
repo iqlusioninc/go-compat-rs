@@ -1,6 +1,6 @@
 [package]
 name = "go-compat-strconv"
-description = "Go strconv integer parsing and diagnostics"
+description = "Go strconv integer and boolean parsing and diagnostics"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
