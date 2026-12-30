@@ -1,4 +1,4 @@
-//! Go-compatible parsing and formatting for signed time durations.
+//! Go-compatible signed durations and UTC timestamps.
 //!
 //! Adapted from the Go Authors' Go 1.26.10 standard library `src/time/format.go`
 //! and `src/time/time.go`. See the adjacent `NOTICE` for attribution and license.
@@ -10,9 +10,24 @@
 //! assert_eq!(go_duration_string(1_500), "1.5µs");
 //! assert_eq!(parse_duration_bytes(b"1us"), Ok(1_000));
 //! ```
+//!
+//! ```
+//! use go_compat_time::{parse_rfc3339_nano, format_rfc3339_nano};
+//!
+//! let when = parse_rfc3339_nano(b"1970-01-01T1:00:00,125+01:00");
+//! assert_eq!(when, Some((0, 125_000_000)));
+//! assert_eq!(format_rfc3339_nano(0, -1), "1969-12-31T23:59:59.999999999Z");
+//! ```
 #![no_std]
 
 extern crate alloc;
+
+mod utc;
+pub use utc::{
+    FIXED_NANOS_LAYOUT, FIXED_NANOS_LEN, GO_ZERO_UNIX_SECONDS, format_fixed_nanos, format_rfc3339,
+    format_rfc3339_nano, go_time_string, parse_fixed_nanos, parse_rfc3339_nano, split_unix_nanos,
+    to_civil, unix_nanos,
+};
 
 use alloc::{borrow::ToOwned, format, string::String, vec::Vec};
 use core::fmt::Write as _;
