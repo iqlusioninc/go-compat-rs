@@ -16,7 +16,7 @@ in [conformance](conformance) record reference results for the Rust tests.
 | [`go-compat-hex`](crates/hex) | Validating hex bytes or decoding with a partial result and Go's first error | Go 1.26.10 `encoding/hex` |
 | [`go-compat-net`](crates/net) | Splitting a host and port into borrowed text or raw bytes with Go diagnostics | Go 1.26.10 `net.SplitHostPort` |
 | [`go-compat-url`](crates/url) | Escaping path segments and query components and decoding them into raw bytes | Go 1.26.10 `net/url` |
-| [`go-compat-time`](crates/time) | Parsing signed durations and RFC 3339 timestamps and formatting UTC instants | Go 1.26.10 `time.ParseDuration`, `time.Parse`, `time.Time.Format` and `String` |
+| [`go-compat-time`](crates/time) | Parsing durations and RFC 3339 timestamps, formatting UTC instants and quoting time errors | Go 1.26.10 `time.ParseDuration`, `time.Parse`, `time.Time.Format` and `String` |
 
 All crates support `no_std`. JSON, strings, time formatting, URL encoding,
 base64 and hex decoding, arbitrary precision integers and formatting `strconv` errors
@@ -31,7 +31,7 @@ that shared types come from a single copy of each crate.
 
 ```toml
 [dependencies]
-go-compat-json = { git = "https://github.com/iqlusioninc/go-compat-rs", rev = "bacf962b3c558a5d616cd61d27a9183e49f1c22b" }
+go-compat-json = { git = "https://github.com/iqlusioninc/go-compat-rs", rev = "90e308f1b7f397a04e373e7c48aa103ae0150e6f" }
 ```
 
 Save the following as `src/main.rs` and run `cargo run`. Building a
@@ -52,9 +52,9 @@ This standalone example combines three crates. Add them under
 `[dependencies]` in a Rust 2024 project and run the example as `src/main.rs`.
 
 ```toml
-go-compat-strconv = { git = "https://github.com/iqlusioninc/go-compat-rs", rev = "bacf962b3c558a5d616cd61d27a9183e49f1c22b" }
-go-compat-time = { git = "https://github.com/iqlusioninc/go-compat-rs", rev = "bacf962b3c558a5d616cd61d27a9183e49f1c22b" }
-go-compat-url = { git = "https://github.com/iqlusioninc/go-compat-rs", rev = "bacf962b3c558a5d616cd61d27a9183e49f1c22b" }
+go-compat-strconv = { git = "https://github.com/iqlusioninc/go-compat-rs", rev = "90e308f1b7f397a04e373e7c48aa103ae0150e6f" }
+go-compat-time = { git = "https://github.com/iqlusioninc/go-compat-rs", rev = "90e308f1b7f397a04e373e7c48aa103ae0150e6f" }
+go-compat-url = { git = "https://github.com/iqlusioninc/go-compat-rs", rev = "90e308f1b7f397a04e373e7c48aa103ae0150e6f" }
 ```
 
 ```rust

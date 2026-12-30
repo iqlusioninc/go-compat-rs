@@ -3,6 +3,14 @@
 Run `bash conformance/time/check.sh` from the workspace root with 64-bit
 Go 1.26.10. It compares the checked-in files without modifying them.
 
+## Parser diagnostics
+
+`main.go` records `time.ParseError.Error` with a fixed message and a
+variable input. Rows marked `Q` contain the input and complete message
+in hex. Go's time package escapes non-ASCII bytes individually and leaves
+DEL intact. The fixtures cover every byte, valid multi-byte characters,
+a literal replacement character and malformed UTF-8.
+
 ## UTC timestamps
 
 `utc/main.go` checks the UTC results of `time.Unix`, `Time.Format` and

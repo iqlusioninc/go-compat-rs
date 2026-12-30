@@ -94,8 +94,19 @@ fn fmt_frac(mut v: u64, prec: u32) -> (String, u64) {
     (s, v)
 }
 
-/// Go's `time.quote` over the bytes of a Go string.
-fn time_quote_bytes(s: &[u8]) -> String {
+/// Quote the bytes of a value or layout in a Go `time.ParseError`.
+///
+/// Go's time package escapes each byte below 0x20 or above 0x7f as
+/// `\xNN`, even for valid multi-byte characters. It preserves DEL and
+/// escapes a backslash or double quote with a backslash. This is
+/// also the quoting convention used by `time.ParseDuration`.
+///
+/// ```
+/// use go_compat_time::quote_parse_input;
+/// assert_eq!(quote_parse_input("é".as_bytes()), r#""\xc3\xa9""#);
+/// ```
+#[must_use]
+pub fn quote_parse_input(s: &[u8]) -> String {
     let mut out = String::from("\"");
     for &b in s {
         if (b' '..0x80).contains(&b) {
@@ -137,7 +148,7 @@ pub fn parse_duration(orig: &str) -> Result<i64, String> {
 )]
 pub fn parse_duration_bytes(orig: &[u8]) -> Result<i64, String> {
     const LIMIT: u64 = 1 << 63;
-    let invalid = || format!("time: invalid duration {}", time_quote_bytes(orig));
+    let invalid = || format!("time: invalid duration {}", quote_parse_input(orig));
     let mut s = orig;
     let mut neg = false;
     if let Some(&c) = s.first()
@@ -211,7 +222,7 @@ pub fn parse_duration_bytes(orig: &[u8]) -> Result<i64, String> {
         if i == 0 {
             return Err(format!(
                 "time: missing unit in duration {}",
-                time_quote_bytes(orig)
+                quote_parse_input(orig)
             ));
         }
         let u = &s[..i];
@@ -226,8 +237,8 @@ pub fn parse_duration_bytes(orig: &[u8]) -> Result<i64, String> {
             _ => {
                 return Err(format!(
                     "time: unknown unit {} in duration {}",
-                    time_quote_bytes(u),
-                    time_quote_bytes(orig)
+                    quote_parse_input(u),
+                    quote_parse_input(orig)
                 ));
             }
         };
