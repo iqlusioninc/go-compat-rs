@@ -1,0 +1,27 @@
+input_hex	end	unsigned	signed	error	bytes_read	calls
+	eof	0	0	EOF	0	1
+	reader_error	0	0	reader stopped	0	1
+00	eof	0	0	ok	1	1
+01	eof	1	-1	ok	1	1
+7f80	eof	127	-64	ok	1	1
+8001	eof	128	64	ok	2	2
+ff7f	eof	16383	-8192	ok	2	2
+ac0201	reader_error	300	150	ok	2	2
+8000	eof	0	0	ok	2	2
+8100	eof	1	-1	ok	2	2
+81	eof	1	-1	unexpected EOF	1	2
+81	reader_error	1	-1	reader stopped	1	2
+ff8182	eof	33023	-16512	unexpected EOF	3	4
+ff8182	reader_error	33023	-16512	reader stopped	3	4
+808080808080808080	eof	0	0	unexpected EOF	9	10
+ffffffffffffffffff	eof	9223372036854775807	-4611686018427387904	unexpected EOF	9	10
+ffffffffffffffffff	reader_error	9223372036854775807	-4611686018427387904	reader stopped	9	10
+80808080808080808000	eof	0	0	ok	10	10
+80808080808080808001	eof	9223372036854775808	4611686018427387904	ok	10	10
+ffffffffffffffffff01	eof	18446744073709551615	-9223372036854775808	ok	10	10
+ffffffffffffffffff02	eof	9223372036854775807	-4611686018427387904	binary: varint overflows a 64-bit integer	10	10
+ffffffffffffffffff7f00	eof	9223372036854775807	-4611686018427387904	binary: varint overflows a 64-bit integer	10	10
+80808080808080808080	eof	0	0	binary: varint overflows a 64-bit integer	10	10
+8080808080808080808000	eof	0	0	binary: varint overflows a 64-bit integer	10	10
+ffffffffffffffffffff00	eof	18446744073709551615	-9223372036854775808	binary: varint overflows a 64-bit integer	10	10
+fefefefefefefefefefe00	eof	9150747060186627966	4575373530093313983	binary: varint overflows a 64-bit integer	10	10

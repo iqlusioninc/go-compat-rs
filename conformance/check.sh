@@ -8,6 +8,7 @@ test "$(go env GOARCH)" = amd64
 test "$(go env GOVERSION)" = "$GOTOOLCHAIN"
 go run conformance/big/main.go | cmp - crates/big/tests/fixtures/set-string.tsv
 go run conformance/binary/main.go | cmp - crates/binary/tests/fixtures/varint.tsv
+go run conformance/binary/stream/main.go | cmp - crates/binary/tests/fixtures/read-varint.tsv
 go run conformance/gc/main.go | cmp - crates/gc/tests/fixtures/amd64.tsv
 go run conformance/hex/main.go | cmp - crates/hex/tests/fixtures/decode.tsv
 go run conformance/strings/main.go | cmp - crates/strings/tests/fixtures/go.tsv

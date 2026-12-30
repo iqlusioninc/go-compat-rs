@@ -47,6 +47,9 @@ fn matches_go_slice_varints() -> Result<(), TestError> {
                 let input = value.parse()?;
                 let expected = bytes(raw)?;
                 assert_eq!(encoded_uvarint_len(input), expected.len(), "{line}");
+                let bytes = go_compat_binary::uvarint_bytes(input);
+                assert_eq!(bytes.len(), expected.len());
+                assert!(bytes.eq(expected.iter().copied()), "{line}");
                 assert_eq!(put_uvarint(&mut dst, input), Ok(expected.len()), "{line}");
                 assert_eq!(&dst[..expected.len()], expected, "{line}");
                 assert_eq!(dst[expected.len()], 0xa5, "{line}");
@@ -55,6 +58,9 @@ fn matches_go_slice_varints() -> Result<(), TestError> {
                 let input = value.parse()?;
                 let expected = bytes(raw)?;
                 assert_eq!(encoded_varint_len(input), expected.len(), "{line}");
+                let bytes = go_compat_binary::varint_bytes(input);
+                assert_eq!(bytes.len(), expected.len());
+                assert!(bytes.eq(expected.iter().copied()), "{line}");
                 assert_eq!(put_varint(&mut dst, input), Ok(expected.len()), "{line}");
                 assert_eq!(&dst[..expected.len()], expected, "{line}");
                 assert_eq!(dst[expected.len()], 0xa5, "{line}");

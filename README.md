@@ -10,7 +10,7 @@ in [conformance](conformance) record reference results for the Rust tests.
 | [`go-compat-gc`](crates/gc) | Matching compiled float64 conversions to int64 and uint64, including out-of-range values | Go 1.26.10 gc on amd64, `GOAMD64=v1` |
 | [`go-compat-strings`](crates/strings) | Preserving arbitrary string bytes, quoting, and applying Unicode simple folding and uppercase | Go 1.26.10, Unicode 15.0.0 |
 | [`go-compat-big`](crates/big) | Parsing integer literals with inferred or decimal bases and an optional significant digit limit | Go 1.26.10 `math/big.Int.SetString` |
-| [`go-compat-binary`](crates/binary) | Reading and writing 64-bit slice varints with Go's byte counts and overflow handling | Go 1.26.10 `encoding/binary` |
+| [`go-compat-binary`](crates/binary) | Reading and writing 64-bit varints with Go's byte counts and overflow handling | Go 1.26.10 `encoding/binary` |
 | [`go-compat-hex`](crates/hex) | Validating hex bytes or decoding with a partial result and Go's first error | Go 1.26.10 `encoding/hex` |
 | [`go-compat-time`](crates/time) | Parsing signed durations from text or raw bytes and formatting nanoseconds | Go 1.26.10 `time.ParseDuration` and `time.Duration.String` |
 
@@ -61,6 +61,11 @@ bytes can compare the returned length with `encoded_uvarint_len` or
 `encoded_varint_len`. Short destinations return `BufferTooSmall` before
 any writes. The [varint comparison](conformance/binary) covers signed
 limits and the distinction between incomplete and overflowing inputs.
+
+`read_uvarint` and `read_varint` consume a byte at a time from a reader.
+A tenth continuation byte signals overflow immediately and leaves the
+next byte available. The [reader comparison](conformance/binary/stream)
+checks read counts, partial results, and EOF handling.
 
 ## Parse integer literals
 

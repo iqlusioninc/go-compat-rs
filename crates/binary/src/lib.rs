@@ -1,8 +1,7 @@
-//! Go `encoding/binary` 64-bit varints for byte slices.
+//! Go `encoding/binary` 64-bit varints for byte slices and byte readers.
 //!
 //! Decoding accepts non-minimal encodings and ignores the suffix after a
 //! completed varint. Encoding produces the canonical form.
-
 //!
 //! ```
 //! use go_compat_binary::{uvarint, put_uvarint, MAX_VARINT_LEN64};
@@ -17,6 +16,9 @@
 #![no_std]
 
 use core::fmt;
+
+mod stream;
+pub use stream::{ReadError, ReadFailure, ReadResult, UvarintDecoder, read_uvarint, read_varint};
 
 /// Maximum number of bytes used to encode a 64-bit varint.
 pub const MAX_VARINT_LEN64: usize = 10;
@@ -82,13 +84,34 @@ pub const fn encoded_varint_len(value: i64) -> usize {
     encoded_uvarint_len(signed_to_uvarint(value))
 }
 
+/// Canonical bytes for appending an unsigned varint to a collection.
+///
+/// ```
+/// let mut bytes = vec![1];
+/// bytes.extend(go_compat_binary::uvarint_bytes(300));
+/// assert_eq!(bytes, [1, 0xac, 2]);
+/// ```
+pub fn uvarint_bytes(value: u64) -> impl ExactSizeIterator<Item = u8> {
+    let len = encoded_uvarint_len(value);
+    (0..len).map(move |index| {
+        let low = (value >> (7 * index)).to_le_bytes()[0] & 0x7f;
+        if index + 1 == len { low } else { low | 0x80 }
+    })
+}
+
+/// Canonical bytes for appending a signed varint to a collection.
+pub fn varint_bytes(value: i64) -> impl ExactSizeIterator<Item = u8> {
+    uvarint_bytes(signed_to_uvarint(value))
+}
+
 /// Writes Go's `binary.PutUvarint` encoding and returns the bytes written.
 ///
 /// # Errors
 ///
 /// If the destination is too short, returns [`BufferTooSmall`] before writing.
-pub fn put_uvarint(dst: &mut [u8], mut value: u64) -> Result<usize, BufferTooSmall> {
-    let required = encoded_uvarint_len(value);
+pub fn put_uvarint(dst: &mut [u8], value: u64) -> Result<usize, BufferTooSmall> {
+    let bytes = uvarint_bytes(value);
+    let required = bytes.len();
     let available = dst.len();
     let Some(dst) = dst.get_mut(..required) else {
         return Err(BufferTooSmall {
@@ -97,14 +120,8 @@ pub fn put_uvarint(dst: &mut [u8], mut value: u64) -> Result<usize, BufferTooSma
         });
     };
 
-    for (last, byte) in dst.iter_mut().enumerate() {
-        let low = value.to_le_bytes()[0] & 0x7f;
-        *byte = if last + 1 == required {
-            low
-        } else {
-            low | 0x80
-        };
-        value >>= 7;
+    for (byte, encoded) in dst.iter_mut().zip(bytes) {
+        *byte = encoded;
     }
     Ok(required)
 }
@@ -155,13 +172,16 @@ pub fn uvarint(src: &[u8]) -> Result<(u64, usize), DecodeError> {
 /// Uses the same failure and byte counts as [`uvarint`].
 pub fn varint(src: &[u8]) -> Result<(i64, usize), DecodeError> {
     let (encoded, consumed) = uvarint(src)?;
+    Ok((uvarint_to_signed(encoded), consumed))
+}
+
+const fn uvarint_to_signed(encoded: u64) -> i64 {
     let magnitude = i64::from_ne_bytes((encoded >> 1).to_ne_bytes());
-    let value = if encoded & 1 == 0 {
+    if encoded & 1 == 0 {
         magnitude
     } else {
         !magnitude
-    };
-    Ok((value, consumed))
+    }
 }
 
 const fn signed_to_uvarint(value: i64) -> u64 {
