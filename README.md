@@ -8,14 +8,15 @@ in [conformance](conformance) record reference results for the Rust tests.
 | --- | --- | --- |
 | [`go-compat-json`](crates/json) | Scanning JSON, preserving duplicate fields and number spellings, and matching Go's encoded bytes | Go 1.26.10 `encoding/json` with `GOEXPERIMENT=nojsonv2` |
 | [`go-compat-gc`](crates/gc) | Matching compiled float64 conversions to int64 and uint64, including out-of-range values | Go 1.26.10 gc on amd64, `GOAMD64=v1` |
+| [`go-compat-strconv`](crates/strconv) | Parsing integer literals with signed and unsigned bounds, saturation and Go error text | Go 1.26.10 `strconv.ParseInt`, `ParseUint` and `Atoi` |
 | [`go-compat-strings`](crates/strings) | Preserving arbitrary string bytes, quoting, and applying Unicode simple folding and uppercase | Go 1.26.10, Unicode 15.0.0 |
 | [`go-compat-big`](crates/big) | Parsing integer literals with inferred or decimal bases and an optional significant digit limit | Go 1.26.10 `math/big.Int.SetString` |
 | [`go-compat-binary`](crates/binary) | Reading and writing 64-bit varints with Go's byte counts and overflow handling | Go 1.26.10 `encoding/binary` |
 | [`go-compat-hex`](crates/hex) | Validating hex bytes or decoding with a partial result and Go's first error | Go 1.26.10 `encoding/hex` |
 | [`go-compat-time`](crates/time) | Parsing signed durations from text or raw bytes and formatting nanoseconds | Go 1.26.10 `time.ParseDuration` and `time.Duration.String` |
 
-All crates support `no_std`. JSON, strings, durations, hex decoding and
-integer parsing need `alloc`. The compiler, binary and hex crates have no
+All crates support `no_std`. JSON, strings, durations, hex decoding, arbitrary
+precision integers and formatting `strconv` errors need `alloc`. The compiler, binary and hex crates have no
 dependencies. The workspace targets Rust 1.88 or newer and is available
 as a Git dependency.
 
@@ -85,7 +86,16 @@ checks read counts, partial results, and EOF handling.
 
 ## Parse integer literals
 
-Choose `Base::Auto` to accept Go literal prefixes and separators or
+For fixed-width integer fields, use `go_compat_strconv::parse_int` and
+`parse_uint` with the base and bit size of the Go field. Base zero accepts
+Go integer prefixes and underscores. An explicit base must be in 2 through
+36. Use `atoi` with the Go target's `IntSize`. A
+[conversion error](conformance/strconv) preserves the
+input and the numeric value returned alongside it. For example, reading
+`256x` as an unsigned 8-bit field returns a range error and 255 because
+Go stops at the first overflowing digit.
+
+For arbitrary precision, choose `Base::Auto` to accept Go literal prefixes and separators or
 `Base::Ten` for decimal text. `parse_bounded` checks the whole syntax
 and limits how many significant digits reach the integer conversion.
 Leading zeroes do not count. The [Go comparison](conformance/big)

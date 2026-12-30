@@ -1,0 +1,15 @@
+[package]
+name = "go-compat-strconv"
+description = "Go strconv integer parsing and diagnostics"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+go-compat-strings = { path = "../strings" }
+
+[lints]
+workspace = true
