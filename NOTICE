@@ -29,3 +29,6 @@ See crates/hex/NOTICE for attribution.
 
 The fixed-width integer parser follows Go's strconv package.
 See crates/strconv/NOTICE and crates/strconv/LICENSE-GO for attribution.
+
+The host and port parser follows Go's net package.
+See crates/net/NOTICE and crates/net/LICENSE-GO for attribution.
