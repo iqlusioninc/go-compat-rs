@@ -1,0 +1,10 @@
+go-compat-rs
+Copyright 2026 iqlusion
+
+The JSON codec, tests, reference generators and the signed conversion
+adapt code from iqlusioninc/cosmos-sdk-rs (Copyright 2026 iqlusion)
+and celestiaorg/celestia-rs (Copyright 2026 Rootul Patel).
+Both projects are licensed under Apache-2.0 OR MIT.
+
+The conformance programs use the Go standard library to record behavior.
+No Go implementation or Go runtime is linked into the Rust crates.

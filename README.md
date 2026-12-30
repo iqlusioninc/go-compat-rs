@@ -1,2 +1,67 @@
 # go-compat-rs
-Rust implementations of selected Go standard library and toolchain behavior, checked against Go.
+
+Rust libraries for programs that need to reproduce specific Go behavior.
+Both crates work without a Go runtime or an FFI boundary. The Go programs
+in [conformance](conformance) record reference results for the Rust tests.
+
+| Crate | Use it for | Reference |
+| --- | --- | --- |
+| [`go-compat-json`](crates/json) | Scanning JSON, preserving duplicate fields and number spellings, and matching Go's encoded bytes | Go 1.26.10 `encoding/json` with `GOEXPERIMENT=nojsonv2` |
+| [`go-compat-gc`](crates/gc) | Matching compiled float64 conversions to int64 and uint64, including out-of-range values | Go 1.26.10 gc on amd64, `GOAMD64=v1` |
+
+Both crates support `no_std`. JSON needs `alloc`. The compiler crate has no
+dependencies. The workspace targets Rust 1.88 or newer and is available
+as a Git dependency.
+
+## Choose the representation before decoding
+
+A protocol that forwards the input verbatim can use `decode::parse` and
+its byte spans. A program that decodes into Go's `any` and re-encodes it
+can use `normalize`. That path converts numbers to binary64, keeps the
+last value of each duplicate key, sorts the keys and applies Go escaping.
+Typed integers beyond 53 bits can lose precision on this path.
+
+```rust
+use go_compat_json::normalize;
+
+let input = br#"{"z":1,"a":"<","z":2.0}"#;
+assert_eq!(normalize(input).as_deref(), Ok(r#"{"a":"\u003c","z":2}"#));
+```
+
+For raw Go string bytes, `encode_string` writes one replacement escape
+per invalid byte. To find a single document in a stream, `decode::first_value`
+returns its span. The [JSON comparison guide](conformance/json/README.md)
+covers field matching, byte slices, syntax errors and number formatting.
+
+## Choose the compiler target explicitly
+
+`go_compat_gc::amd64` models conversions of values at run time. The
+result depends on the selected Go target even when you compile the Rust
+caller for another architecture. Constant evaluation and other Go
+compiler targets are outside this API.
+
+```rust
+use go_compat_gc::amd64::{f64_to_i64, f64_to_u64};
+
+assert_eq!(f64_to_u64(-1.0), u64::MAX);
+assert_eq!(f64_to_i64(f64::INFINITY), i64::MIN);
+```
+
+## Verify the implementations
+
+`cargo test --workspace --locked` runs offline comparisons once the Rust
+dependencies are available. On amd64, `bash conformance/check.sh` also
+runs the pinned Go toolchain and compares its output with every reference
+file. It leaves the checked-in files intact.
+
+For a larger deterministic compiler comparison, run these commands from
+the repository root on amd64.
+
+```sh
+mkdir -p target
+GOWORK=off GOAMD64=v1 GOTOOLCHAIN=go1.26.10 go run conformance/gc/main.go -extra 250000 > target/gc.tsv
+GO_COMPAT_GC_CASES="$PWD/target/gc.tsv" cargo test --locked -p go-compat-gc
+```
+
+Licensed under Apache-2.0 or MIT, at your option. See [NOTICE](NOTICE)
+for the projects these implementations came from.
