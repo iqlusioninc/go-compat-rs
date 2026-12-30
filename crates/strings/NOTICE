@@ -5,7 +5,11 @@ celestiaorg/celestia-rs (Copyright 2026 Rootul Patel), as found at commit
 db27606450c5296d6e371f10b4ea9e0137d20345 under
 crates/tier-0-primitives/gostr. The source is Apache-2.0 OR MIT.
 
-The generated tables record unicode.SimpleFold and strconv.IsPrint from
+The uppercase mapping adapts iqlusioninc/cosmos-sdk-rs, Copyright 2026
+iqlusion, under Apache-2.0 OR MIT. See crates/types/src/unicode.rs and
+conformance/ibc/vouchers/upper.go at bed59741e94dd52d260907ef5f7ddb3c7288f659.
+
+The tables record unicode.SimpleFold, unicode.ToUpper and strconv.IsPrint from
 Go 1.26.10 with Unicode 15.0.0. See LICENSE-GO for the Go Authors' BSD
 license and LICENSE-UNICODE for the Unicode data notice. The conformance
 program reads the Go standard library. The Rust crate has no Go runtime

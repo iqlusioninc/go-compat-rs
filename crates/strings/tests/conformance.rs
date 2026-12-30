@@ -2,7 +2,8 @@
 
 use go_compat_strings::{
     canonical, equal_fold, from_go_bytes, from_go_vec, go_len, is_blank, is_print, is_valid_utf8,
-    json_bytes, json_escape_invalid, lossy, push_char, quote, runes, simple_fold, to_go_bytes,
+    json_bytes, json_escape_invalid, lossy, push_char, quote, runes, simple_fold, simple_upper,
+    to_go_bytes, to_uppercase, uppercase_bytes,
 };
 use std::error::Error;
 
@@ -88,7 +89,9 @@ fn byte_case(fields: &[&str]) -> TestResult {
 #[test]
 fn string_semantics_match_go() -> TestResult {
     let cases = include_str!("fixtures/go.tsv");
-    assert_eq!(cases.lines().count(), 71);
+    assert_eq!(cases.lines().count(), 82);
+    assert_eq!(uppercase_bytes(&[]), "");
+    assert_eq!(to_uppercase(""), "");
     for row in cases.lines() {
         let fields: Vec<_> = row.split('\t').collect();
         match fields.as_slice() {
@@ -108,6 +111,20 @@ fn string_semantics_match_go() -> TestResult {
                 if let Some(scalar) = char::from_u32(rune) {
                     assert_eq!(is_print(scalar), printable.parse::<bool>()?, "{row}");
                 }
+            }
+            ["upper", input, expected] => {
+                let bytes = hex_bytes(input)?;
+                assert_eq!(
+                    uppercase_bytes(&bytes).as_bytes(),
+                    hex_bytes(expected)?,
+                    "{row}"
+                );
+                let value = from_go_bytes(&bytes);
+                assert_eq!(
+                    to_go_bytes(&to_uppercase(&value)).as_ref(),
+                    hex_bytes(expected)?,
+                    "{row}"
+                );
             }
             _ => return Err(format!("unknown Go string fixture row {row:?}").into()),
         }
@@ -129,4 +146,21 @@ fn short_inputs_round_trip_and_observe_rune_boundaries() {
     assert!(!equal_fold("x", ""));
     assert!(!equal_fold("k", "\u{212a}a"));
     assert!(!equal_fold("\u{212a}a", "k"));
+}
+
+#[test]
+fn every_unicode_scalar_simple_upper_matches_go() -> TestResult {
+    let mut expected = std::collections::BTreeMap::new();
+    for row in include_str!("fixtures/upper-runes.tsv").lines().skip(1) {
+        let (from, to) = row.split_once('\t').ok_or("malformed uppercase rune row")?;
+        expected.insert(u32::from_str_radix(from, 16)?, u32::from_str_radix(to, 16)?);
+    }
+    for rune in 0..=0x10_FFFF {
+        assert_eq!(
+            simple_upper(rune),
+            expected.get(&rune).copied().unwrap_or(rune),
+            "U+{rune:04X}"
+        );
+    }
+    Ok(())
 }

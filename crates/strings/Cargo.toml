@@ -1,6 +1,6 @@
 [package]
 name = "go-compat-strings"
-description = "Lossless Go string carriers, Unicode simple folding, and Go string quoting."
+description = "Lossless Go string carriers, Unicode simple casing, and Go string quoting."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
