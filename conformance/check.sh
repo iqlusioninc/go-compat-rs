@@ -11,6 +11,7 @@ go run conformance/binary/main.go | cmp - crates/binary/tests/fixtures/varint.ts
 go run conformance/binary/stream/main.go | cmp - crates/binary/tests/fixtures/read-varint.tsv
 go run conformance/gc/main.go | cmp - crates/gc/tests/fixtures/amd64.tsv
 go run conformance/hex/main.go | cmp - crates/hex/tests/fixtures/decode.tsv
+go run conformance/net/main.go | cmp - crates/net/tests/fixtures/host-port.tsv
 go run conformance/strconv/main.go | cmp - crates/strconv/tests/fixtures/integers.tsv
 go run conformance/strings/main.go | cmp - crates/strings/tests/fixtures/go.tsv
 go run conformance/strings/main.go --tables | cmp - crates/strings/src/fold.rs

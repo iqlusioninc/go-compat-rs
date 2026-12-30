@@ -1,0 +1,6 @@
+The splitter adapts the Go Authors' Go 1.26.10
+src/net/ipsock.go and net.AddrError diagnostics in src/net/net.go.
+See LICENSE-GO for the Go license.
+
+The conformance program records Go standard-library behavior. No Go
+implementation or Go runtime is linked into the Rust crate.

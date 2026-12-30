@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/big", "crates/binary", "crates/gc", "crates/hex", "crates/json", "crates/strconv", "crates/strings", "crates/time"]
+members = ["crates/big", "crates/binary", "crates/gc", "crates/hex", "crates/json", "crates/net", "crates/strconv", "crates/strings", "crates/time"]
 
 [workspace.package]
 version = "0.1.0"

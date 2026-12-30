@@ -13,10 +13,11 @@ in [conformance](conformance) record reference results for the Rust tests.
 | [`go-compat-big`](crates/big) | Parsing integer literals with inferred or decimal bases and an optional significant digit limit | Go 1.26.10 `math/big.Int.SetString` |
 | [`go-compat-binary`](crates/binary) | Reading and writing 64-bit varints with Go's byte counts and overflow handling | Go 1.26.10 `encoding/binary` |
 | [`go-compat-hex`](crates/hex) | Validating hex bytes or decoding with a partial result and Go's first error | Go 1.26.10 `encoding/hex` |
+| [`go-compat-net`](crates/net) | Splitting a host and port into borrowed text or raw bytes with Go diagnostics | Go 1.26.10 `net.SplitHostPort` |
 | [`go-compat-time`](crates/time) | Parsing signed durations from text or raw bytes and formatting nanoseconds | Go 1.26.10 `time.ParseDuration` and `time.Duration.String` |
 
 All crates support `no_std`. JSON, strings, durations, hex decoding, arbitrary
-precision integers and formatting `strconv` errors need `alloc`. The compiler, binary and hex crates have no
+precision integers and formatting `strconv` errors need `alloc`. The compiler, binary, net and hex crates have no
 dependencies. The workspace targets Rust 1.88 or newer and is available
 as a Git dependency.
 
@@ -69,6 +70,14 @@ Use `go_compat_hex::validate` to check a byte slice and get its decoded
 length without allocating. Use `decode` when a caller needs the prefix
 decoded before an error. The [hex comparison](conformance/hex) checks
 Go's diagnostics for every possible trailing byte.
+
+## Split a host and port
+
+`go_compat_net::split_host_port` separates `[::1%lo0]:http` into
+`::1%lo0` and `http`. The [byte API](conformance/net) also accepts
+arbitrary bytes and preserves the exact Go error text. Both functions
+borrow the input. Hostname resolution and port validation belong to the
+caller.
 
 ## Read binary varints
 
