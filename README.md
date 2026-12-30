@@ -8,7 +8,7 @@ in [conformance](conformance) record reference results for the Rust tests.
 | --- | --- | --- |
 | [`go-compat-json`](crates/json) | Scanning JSON, preserving duplicate fields and number spellings, and matching Go's encoded bytes | Go 1.26.10 `encoding/json` with `GOEXPERIMENT=nojsonv2` |
 | [`go-compat-gc`](crates/gc) | Matching compiled float64 conversions to int64 and uint64, including out-of-range values | Go 1.26.10 gc on amd64 (`v1`) and arm64 (`v8.0`) |
-| [`go-compat-strconv`](crates/strconv) | Parsing integer literals with signed and unsigned bounds, saturation and Go error text | Go 1.26.10 `strconv.ParseInt`, `ParseUint` and `Atoi` |
+| [`go-compat-strconv`](crates/strconv) | Parsing booleans and fixed-width integers with Go error text and overflow behavior | Go 1.26.10 `strconv.ParseBool`, `strconv.ParseInt`, `ParseUint` and `Atoi` |
 | [`go-compat-strings`](crates/strings) | Preserving arbitrary string bytes, quoting, and applying Unicode simple folding and uppercase | Go 1.26.10, Unicode 15.0.0 |
 | [`go-compat-big`](crates/big) | Parsing integer literals with inferred or decimal bases and an optional significant digit limit | Go 1.26.10 `math/big.Int.SetString` |
 | [`go-compat-binary`](crates/binary) | Reading and writing 64-bit varints with Go's byte counts and overflow handling | Go 1.26.10 `encoding/binary` |

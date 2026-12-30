@@ -1,4 +1,4 @@
-//! Go `strconv` integer parsing, including the value on error.
+//! Go `strconv` integer and boolean parsing, including the value on error.
 //!
 //! Base zero infers binary, octal, hexadecimal or decimal and allows Go
 //! integer separators. Explicit bases 2 through 36 accept digits without
@@ -31,6 +31,8 @@ pub enum Operation {
     ParseUint,
     /// `strconv.Atoi`
     Atoi,
+    /// `strconv.ParseBool`
+    ParseBool,
 }
 
 impl fmt::Display for Operation {
@@ -39,6 +41,7 @@ impl fmt::Display for Operation {
             Self::ParseInt => "ParseInt",
             Self::ParseUint => "ParseUint",
             Self::Atoi => "Atoi",
+            Self::ParseBool => "ParseBool",
         })
     }
 }
@@ -46,7 +49,7 @@ impl fmt::Display for Operation {
 /// Why the conversion failed.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ErrorKind {
-    /// No digits or a byte that is invalid for the grammar.
+    /// Invalid spelling or missing input.
     Syntax,
     /// The result does not fit the requested bit size.
     Range,
@@ -78,7 +81,7 @@ pub struct NumError<'a, T> {
     pub input: &'a [u8],
     /// Go's error classification.
     pub kind: ErrorKind,
-    /// Go's numeric return value alongside the error.
+    /// Go's return value alongside the error.
     pub value: T,
 }
 
@@ -97,6 +100,36 @@ impl<T> fmt::Display for NumError<'_, T> {
 impl<T: fmt::Debug> error::Error for NumError<'_, T> {
     fn source(&self) -> Option<&(dyn error::Error + 'static)> {
         Some(&self.kind)
+    }
+}
+
+/// Parses a boolean with the exact spelling rules of Go's `strconv.ParseBool`.
+///
+/// `1`, `t`, `T`, `true`, `True` and `TRUE` are true. The corresponding
+/// false spellings are `0`, `f`, `F`, `false`, `False` and `FALSE`.
+///
+/// # Errors
+///
+/// All other inputs, including leading or trailing whitespace, return
+/// [`ErrorKind::Syntax`] with `false` as the accompanying value.
+///
+/// ```
+/// use go_compat_strconv::parse_bool;
+///
+/// assert_eq!(parse_bool(b"T"), Ok(true));
+/// assert_eq!(parse_bool(b"0"), Ok(false));
+/// assert!(parse_bool(b"tRuE").is_err());
+/// ```
+pub fn parse_bool(input: &[u8]) -> Result<bool, NumError<'_, bool>> {
+    match input {
+        b"1" | b"t" | b"T" | b"true" | b"True" | b"TRUE" => Ok(true),
+        b"0" | b"f" | b"F" | b"false" | b"False" | b"FALSE" => Ok(false),
+        _ => Err(NumError {
+            operation: Operation::ParseBool,
+            input,
+            kind: ErrorKind::Syntax,
+            value: false,
+        }),
     }
 }
 

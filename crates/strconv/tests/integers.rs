@@ -1,6 +1,8 @@
-//! Go fixed-width integer results, errors and quoting.
+//! Go strconv results, errors and quoting.
 
-use go_compat_strconv::{ErrorKind, IntSize, NumError, Operation, atoi, parse_int, parse_uint};
+use go_compat_strconv::{
+    ErrorKind, IntSize, NumError, Operation, atoi, parse_bool, parse_int, parse_uint,
+};
 
 type TestError = Box<dyn std::error::Error>;
 
@@ -12,6 +14,15 @@ fn integers_match_go() -> Result<(), TestError> {
     let fixture = extra
         .as_deref()
         .unwrap_or(include_str!("fixtures/integers.tsv"));
+    compare(fixture)
+}
+
+#[test]
+fn booleans_match_go() -> Result<(), TestError> {
+    compare(include_str!("fixtures/booleans.tsv"))
+}
+
+fn compare(fixture: &str) -> Result<(), TestError> {
     assert!(fixture.lines().count() > 1);
     for row in fixture.lines().skip(1) {
         let columns: Vec<_> = row.split('\t').collect();
@@ -39,6 +50,14 @@ fn integers_match_go() -> Result<(), TestError> {
             assert_eq!(error.to_string(), *diagnostic, "{row}");
         };
         match *operation {
+            "ParseBool" => check(
+                &parse_bool(&input),
+                value.parse()?,
+                Operation::ParseBool,
+                &input,
+                kind,
+                verify,
+            ),
             "ParseUint" => check(
                 &parse_uint(&input, base, bits),
                 value.parse()?,

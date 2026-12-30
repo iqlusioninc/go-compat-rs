@@ -1,4 +1,4 @@
-# Go fixed-width integer fixtures
+# Go integer and boolean fixtures
 
 The fixture captures Go 1.26.10 amd64 `strconv.ParseInt`,
 `strconv.ParseUint`, and `strconv.Atoi` results. It records original
@@ -7,11 +7,16 @@ and the exact diagnostic. The documented equivalence with
 `ParseInt(input, 10, 32)` supplies explicitly sized 32-bit `Atoi`
 cases on the amd64 oracle host.
 
-From the repository root, regenerate the capture with the pinned
+A separate `ParseBool` fixture includes all 256 one-byte inputs, all
+case permutations of the two complete words, whitespace and invalid
+UTF-8. Its base and width columns are unused.
+
+From the repository root, regenerate both captures with the pinned
 Go toolchain.
 
 ```sh
 GOTOOLCHAIN=go1.26.10 GOARCH=amd64 go run conformance/strconv/main.go > crates/strconv/tests/fixtures/integers.tsv
+GOTOOLCHAIN=go1.26.10 GOARCH=amd64 go run conformance/strconv/main.go -bool > crates/strconv/tests/fixtures/booleans.tsv
 ```
 
 Run the optional boundary comparison for all 64 widths and 35 explicit bases with the following
