@@ -28,8 +28,49 @@ extern crate alloc;
 
 use alloc::{borrow::Cow, string::String, vec::Vec};
 
+mod categories;
 mod fold;
 mod upper;
+
+/// Go `unicode.IsLetter` with Unicode 15.0.0 letter categories (L).
+///
+/// Go accepts letters from the five Letter categories. Combining marks
+/// can be alphabetic in Rust while still falling outside those categories.
+///
+/// ```
+/// use go_compat_strings::{is_letter, is_digit, is_space};
+///
+/// assert!(is_letter('東'));
+/// assert!(!is_letter('\u{0345}'));
+/// assert!(is_digit('९'));
+/// assert!(!is_digit('Ⅷ'));
+/// assert!(is_space('\u{a0}'));
+/// ```
+#[must_use]
+pub fn is_letter(rune: char) -> bool {
+    if rune.is_ascii() {
+        return rune.is_ascii_alphabetic();
+    }
+    in_category(rune, categories::LETTER_RANGES)
+}
+
+/// Go `unicode.IsDigit` with Unicode 15.0.0 decimal digits (Nd).
+///
+/// Use this in place of `char::is_numeric` when matching Go. Roman numerals
+/// and fractions are outside the decimal digit category.
+#[must_use]
+pub fn is_digit(rune: char) -> bool {
+    if rune.is_ascii() {
+        return rune.is_ascii_digit();
+    }
+    in_category(rune, categories::DIGIT_RANGES)
+}
+
+fn in_category(rune: char, ranges: &[(u32, u32)]) -> bool {
+    let code = u32::from(rune);
+    let i = ranges.partition_point(|&(_, end)| end < code);
+    ranges.get(i).is_some_and(|&(start, _)| start <= code)
+}
 
 /// Go `unicode.ToUpper` with the Unicode 15 simple mapping.
 ///
@@ -403,7 +444,7 @@ pub fn is_blank(s: &str) -> bool {
 /// For raw Go string bytes, use [`trim_space_bytes`].
 #[must_use]
 pub fn trim_space(s: &str) -> &str {
-    s.trim_matches(is_go_space)
+    s.trim_matches(is_space)
 }
 
 /// Go's `strings.TrimSpace` on raw Go string bytes.
@@ -420,7 +461,7 @@ pub fn trim_space_bytes(bytes: &[u8]) -> &[u8] {
     for chunk in bytes.utf8_chunks() {
         for rune in chunk.valid().chars() {
             let next = offset + rune.len_utf8();
-            if !is_go_space(rune) {
+            if !is_space(rune) {
                 start.get_or_insert(offset);
                 end = next;
             }
@@ -438,7 +479,9 @@ pub fn trim_space_bytes(bytes: &[u8]) -> &[u8] {
     start.map_or(&bytes[bytes.len()..], |start| &bytes[start..end])
 }
 
-fn is_go_space(rune: char) -> bool {
+/// Go `unicode.IsSpace` with Unicode 15.0.0 white space (`White_Space`).
+#[must_use]
+pub fn is_space(rune: char) -> bool {
     matches!(
         rune,
         '\u{0009}'..='\u{000d}'

@@ -11,8 +11,16 @@ ordinary Rust text and `to_go_bytes` to recover the exact bytes. The reserved
 carrier characters U+10FF80 through U+10FFFF are part of the representation
 and retain their original interpretation.
 
-The fold, uppercase and print tables are generated from the Go 1.26.10 standard library
-and Unicode 15.0.0. See [NOTICE](NOTICE) for sources and license information.
+The fold, uppercase, print and character category tables come from the
+Go 1.26.10 standard library and Unicode 15.0.0. See [NOTICE](NOTICE)
+for sources and license information.
+
+Use `is_letter`, `is_digit` and `is_space` to classify a single Rust `char`.
+For example, the Devanagari digit `९` counts as a decimal digit while
+the Roman numeral `Ⅷ` does not. These functions need no allocation.
+The [Go generator](../../conformance/strings/main.go) enumerates the
+predicates to build the Rust tables. Tests compare every scalar with
+Go's original category tables and whitespace rules.
 
 Use `quote_bytes` when you already have the raw bytes of the Go string.
 Use `quote` with the encoded carrier. To compare two carriers without

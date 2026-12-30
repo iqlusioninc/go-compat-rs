@@ -2,7 +2,9 @@
 
 use std::error::Error;
 
-use go_compat_strings::{from_go_bytes, is_blank, to_go_bytes, trim_space, trim_space_bytes};
+use go_compat_strings::{
+    from_go_bytes, is_blank, is_space, to_go_bytes, trim_space, trim_space_bytes,
+};
 
 type TestResult<T = ()> = Result<T, Box<dyn Error>>;
 
@@ -54,6 +56,11 @@ fn trims_the_same_unicode_scalars_as_go() -> TestResult {
     for c in (0..=0x10_ffff).filter_map(char::from_u32) {
         let mut buffer = [0; 4];
         let s = c.encode_utf8(&mut buffer);
+        assert_eq!(
+            is_space(c),
+            expected.binary_search(&u32::from(c)).is_ok(),
+            "{c:?}"
+        );
         if trim_space(s).is_empty() {
             text.push(u32::from(c));
         }
