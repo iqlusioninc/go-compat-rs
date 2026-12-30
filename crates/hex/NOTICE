@@ -1,0 +1,6 @@
+The byte decoding and diagnostic logic adapts iqlusioninc/cosmos-sdk-rs
+(Copyright 2026 iqlusion), licensed under Apache-2.0 OR MIT. See
+crates/ibc/src/transfer/hash.rs at 738f7d493f5ca52c54c81a7c9e9d3b3a0f393ae4.
+
+The conformance program records Go standard-library behavior. No Go
+implementation or Go runtime is linked into the Rust crate.

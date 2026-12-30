@@ -11,10 +11,12 @@ in [conformance](conformance) record reference results for the Rust tests.
 | [`go-compat-strings`](crates/strings) | Preserving arbitrary string bytes, quoting, and comparing strings with Unicode simple folding | Go 1.26.10, Unicode 15.0.0 |
 | [`go-compat-big`](crates/big) | Parsing integer literals with inferred or decimal bases and an optional significant digit limit | Go 1.26.10 `math/big.Int.SetString` |
 | [`go-compat-binary`](crates/binary) | Reading and writing 64-bit slice varints with Go's byte counts and overflow handling | Go 1.26.10 `encoding/binary` |
+| [`go-compat-hex`](crates/hex) | Validating hex bytes or decoding with a partial result and Go's first error | Go 1.26.10 `encoding/hex` |
 | [`go-compat-time`](crates/time) | Parsing signed durations from text or raw bytes and formatting nanoseconds | Go 1.26.10 `time.ParseDuration` and `time.Duration.String` |
 
-All crates support `no_std`. JSON, strings, durations and integer parsing
-need `alloc`. The compiler and binary crates have no dependencies. The workspace targets Rust 1.88 or newer and is available
+All crates support `no_std`. JSON, strings, durations, hex decoding and
+integer parsing need `alloc`. The compiler, binary and hex crates have no
+dependencies. The workspace targets Rust 1.88 or newer and is available
 as a Git dependency.
 
 ## Choose the representation before decoding
@@ -43,6 +45,13 @@ quoted numbers, and error ordering. A `Type::TextMethod` callback can
 interpret a field whose Go unmarshaler first reads a fresh string.
 The [struct comparison](conformance/json/structs) shows the supported
 methods and how to regenerate both sets of examples.
+
+## Handle malformed hex
+
+Use `go_compat_hex::validate` to check a byte slice and get its decoded
+length without allocating. Use `decode` when a caller needs the prefix
+decoded before an error. The [hex comparison](conformance/hex) checks
+Go's diagnostics for every possible trailing byte.
 
 ## Read binary varints
 
