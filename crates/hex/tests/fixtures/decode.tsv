@@ -1,0 +1,281 @@
+input_hex	decoded_prefix_hex	status	invalid_byte_hex	error
+		ok		-
+3030	00	ok		-
+6646	ff	ok		-
+3030313132326141624263634646	001122aabbccff	ok		-
+414243444546	abcdef	ok		-
+616263	ab	odd		encoding/hex: odd length hex string
+61626367	ab	invalid	67	encoding/hex: invalid byte: U+0067 'g'
+306741		invalid	67	encoding/hex: invalid byte: U+0067 'g'
+673041		invalid	67	encoding/hex: invalid byte: U+0067 'g'
+30306667	00	invalid	67	encoding/hex: invalid byte: U+0067 'g'
+30306746	00	invalid	67	encoding/hex: invalid byte: U+0067 'g'
+303066	00	odd		encoding/hex: odd length hex string
+303047	00	invalid	47	encoding/hex: invalid byte: U+0047 'G'
+3030c3a9	00	invalid	c3	encoding/hex: invalid byte: U+00C3 'Ã'
+3030ff	00	invalid	ff	encoding/hex: invalid byte: U+00FF 'ÿ'
+303000	00	invalid	00	encoding/hex: invalid byte: U+0000
+30784646		invalid	78	encoding/hex: invalid byte: U+0078 'x'
+41410a4646	aa	invalid	0a	encoding/hex: invalid byte: U+000A
+203132		invalid	20	encoding/hex: invalid byte: U+0020 ' '
+41622535	ab	invalid	25	encoding/hex: invalid byte: U+0025 '%'
+61a0		invalid	a0	encoding/hex: invalid byte: U+00A0
+2741		invalid	27	encoding/hex: invalid byte: U+0027 '''
+5c41		invalid	5c	encoding/hex: invalid byte: U+005C '\'
+5b41		invalid	5b	encoding/hex: invalid byte: U+005B '['
+613000	a0	invalid	00	encoding/hex: invalid byte: U+0000
+613001	a0	invalid	01	encoding/hex: invalid byte: U+0001
+613002	a0	invalid	02	encoding/hex: invalid byte: U+0002
+613003	a0	invalid	03	encoding/hex: invalid byte: U+0003
+613004	a0	invalid	04	encoding/hex: invalid byte: U+0004
+613005	a0	invalid	05	encoding/hex: invalid byte: U+0005
+613006	a0	invalid	06	encoding/hex: invalid byte: U+0006
+613007	a0	invalid	07	encoding/hex: invalid byte: U+0007
+613008	a0	invalid	08	encoding/hex: invalid byte: U+0008
+613009	a0	invalid	09	encoding/hex: invalid byte: U+0009
+61300a	a0	invalid	0a	encoding/hex: invalid byte: U+000A
+61300b	a0	invalid	0b	encoding/hex: invalid byte: U+000B
+61300c	a0	invalid	0c	encoding/hex: invalid byte: U+000C
+61300d	a0	invalid	0d	encoding/hex: invalid byte: U+000D
+61300e	a0	invalid	0e	encoding/hex: invalid byte: U+000E
+61300f	a0	invalid	0f	encoding/hex: invalid byte: U+000F
+613010	a0	invalid	10	encoding/hex: invalid byte: U+0010
+613011	a0	invalid	11	encoding/hex: invalid byte: U+0011
+613012	a0	invalid	12	encoding/hex: invalid byte: U+0012
+613013	a0	invalid	13	encoding/hex: invalid byte: U+0013
+613014	a0	invalid	14	encoding/hex: invalid byte: U+0014
+613015	a0	invalid	15	encoding/hex: invalid byte: U+0015
+613016	a0	invalid	16	encoding/hex: invalid byte: U+0016
+613017	a0	invalid	17	encoding/hex: invalid byte: U+0017
+613018	a0	invalid	18	encoding/hex: invalid byte: U+0018
+613019	a0	invalid	19	encoding/hex: invalid byte: U+0019
+61301a	a0	invalid	1a	encoding/hex: invalid byte: U+001A
+61301b	a0	invalid	1b	encoding/hex: invalid byte: U+001B
+61301c	a0	invalid	1c	encoding/hex: invalid byte: U+001C
+61301d	a0	invalid	1d	encoding/hex: invalid byte: U+001D
+61301e	a0	invalid	1e	encoding/hex: invalid byte: U+001E
+61301f	a0	invalid	1f	encoding/hex: invalid byte: U+001F
+613020	a0	invalid	20	encoding/hex: invalid byte: U+0020 ' '
+613021	a0	invalid	21	encoding/hex: invalid byte: U+0021 '!'
+613022	a0	invalid	22	encoding/hex: invalid byte: U+0022 '"'
+613023	a0	invalid	23	encoding/hex: invalid byte: U+0023 '#'
+613024	a0	invalid	24	encoding/hex: invalid byte: U+0024 '$'
+613025	a0	invalid	25	encoding/hex: invalid byte: U+0025 '%'
+613026	a0	invalid	26	encoding/hex: invalid byte: U+0026 '&'
+613027	a0	invalid	27	encoding/hex: invalid byte: U+0027 '''
+613028	a0	invalid	28	encoding/hex: invalid byte: U+0028 '('
+613029	a0	invalid	29	encoding/hex: invalid byte: U+0029 ')'
+61302a	a0	invalid	2a	encoding/hex: invalid byte: U+002A '*'
+61302b	a0	invalid	2b	encoding/hex: invalid byte: U+002B '+'
+61302c	a0	invalid	2c	encoding/hex: invalid byte: U+002C ','
+61302d	a0	invalid	2d	encoding/hex: invalid byte: U+002D '-'
+61302e	a0	invalid	2e	encoding/hex: invalid byte: U+002E '.'
+61302f	a0	invalid	2f	encoding/hex: invalid byte: U+002F '/'
+613030	a0	odd		encoding/hex: odd length hex string
+613031	a0	odd		encoding/hex: odd length hex string
+613032	a0	odd		encoding/hex: odd length hex string
+613033	a0	odd		encoding/hex: odd length hex string
+613034	a0	odd		encoding/hex: odd length hex string
+613035	a0	odd		encoding/hex: odd length hex string
+613036	a0	odd		encoding/hex: odd length hex string
+613037	a0	odd		encoding/hex: odd length hex string
+613038	a0	odd		encoding/hex: odd length hex string
+613039	a0	odd		encoding/hex: odd length hex string
+61303a	a0	invalid	3a	encoding/hex: invalid byte: U+003A ':'
+61303b	a0	invalid	3b	encoding/hex: invalid byte: U+003B ';'
+61303c	a0	invalid	3c	encoding/hex: invalid byte: U+003C '<'
+61303d	a0	invalid	3d	encoding/hex: invalid byte: U+003D '='
+61303e	a0	invalid	3e	encoding/hex: invalid byte: U+003E '>'
+61303f	a0	invalid	3f	encoding/hex: invalid byte: U+003F '?'
+613040	a0	invalid	40	encoding/hex: invalid byte: U+0040 '@'
+613041	a0	odd		encoding/hex: odd length hex string
+613042	a0	odd		encoding/hex: odd length hex string
+613043	a0	odd		encoding/hex: odd length hex string
+613044	a0	odd		encoding/hex: odd length hex string
+613045	a0	odd		encoding/hex: odd length hex string
+613046	a0	odd		encoding/hex: odd length hex string
+613047	a0	invalid	47	encoding/hex: invalid byte: U+0047 'G'
+613048	a0	invalid	48	encoding/hex: invalid byte: U+0048 'H'
+613049	a0	invalid	49	encoding/hex: invalid byte: U+0049 'I'
+61304a	a0	invalid	4a	encoding/hex: invalid byte: U+004A 'J'
+61304b	a0	invalid	4b	encoding/hex: invalid byte: U+004B 'K'
+61304c	a0	invalid	4c	encoding/hex: invalid byte: U+004C 'L'
+61304d	a0	invalid	4d	encoding/hex: invalid byte: U+004D 'M'
+61304e	a0	invalid	4e	encoding/hex: invalid byte: U+004E 'N'
+61304f	a0	invalid	4f	encoding/hex: invalid byte: U+004F 'O'
+613050	a0	invalid	50	encoding/hex: invalid byte: U+0050 'P'
+613051	a0	invalid	51	encoding/hex: invalid byte: U+0051 'Q'
+613052	a0	invalid	52	encoding/hex: invalid byte: U+0052 'R'
+613053	a0	invalid	53	encoding/hex: invalid byte: U+0053 'S'
+613054	a0	invalid	54	encoding/hex: invalid byte: U+0054 'T'
+613055	a0	invalid	55	encoding/hex: invalid byte: U+0055 'U'
+613056	a0	invalid	56	encoding/hex: invalid byte: U+0056 'V'
+613057	a0	invalid	57	encoding/hex: invalid byte: U+0057 'W'
+613058	a0	invalid	58	encoding/hex: invalid byte: U+0058 'X'
+613059	a0	invalid	59	encoding/hex: invalid byte: U+0059 'Y'
+61305a	a0	invalid	5a	encoding/hex: invalid byte: U+005A 'Z'
+61305b	a0	invalid	5b	encoding/hex: invalid byte: U+005B '['
+61305c	a0	invalid	5c	encoding/hex: invalid byte: U+005C '\'
+61305d	a0	invalid	5d	encoding/hex: invalid byte: U+005D ']'
+61305e	a0	invalid	5e	encoding/hex: invalid byte: U+005E '^'
+61305f	a0	invalid	5f	encoding/hex: invalid byte: U+005F '_'
+613060	a0	invalid	60	encoding/hex: invalid byte: U+0060 '`'
+613061	a0	odd		encoding/hex: odd length hex string
+613062	a0	odd		encoding/hex: odd length hex string
+613063	a0	odd		encoding/hex: odd length hex string
+613064	a0	odd		encoding/hex: odd length hex string
+613065	a0	odd		encoding/hex: odd length hex string
+613066	a0	odd		encoding/hex: odd length hex string
+613067	a0	invalid	67	encoding/hex: invalid byte: U+0067 'g'
+613068	a0	invalid	68	encoding/hex: invalid byte: U+0068 'h'
+613069	a0	invalid	69	encoding/hex: invalid byte: U+0069 'i'
+61306a	a0	invalid	6a	encoding/hex: invalid byte: U+006A 'j'
+61306b	a0	invalid	6b	encoding/hex: invalid byte: U+006B 'k'
+61306c	a0	invalid	6c	encoding/hex: invalid byte: U+006C 'l'
+61306d	a0	invalid	6d	encoding/hex: invalid byte: U+006D 'm'
+61306e	a0	invalid	6e	encoding/hex: invalid byte: U+006E 'n'
+61306f	a0	invalid	6f	encoding/hex: invalid byte: U+006F 'o'
+613070	a0	invalid	70	encoding/hex: invalid byte: U+0070 'p'
+613071	a0	invalid	71	encoding/hex: invalid byte: U+0071 'q'
+613072	a0	invalid	72	encoding/hex: invalid byte: U+0072 'r'
+613073	a0	invalid	73	encoding/hex: invalid byte: U+0073 's'
+613074	a0	invalid	74	encoding/hex: invalid byte: U+0074 't'
+613075	a0	invalid	75	encoding/hex: invalid byte: U+0075 'u'
+613076	a0	invalid	76	encoding/hex: invalid byte: U+0076 'v'
+613077	a0	invalid	77	encoding/hex: invalid byte: U+0077 'w'
+613078	a0	invalid	78	encoding/hex: invalid byte: U+0078 'x'
+613079	a0	invalid	79	encoding/hex: invalid byte: U+0079 'y'
+61307a	a0	invalid	7a	encoding/hex: invalid byte: U+007A 'z'
+61307b	a0	invalid	7b	encoding/hex: invalid byte: U+007B '{'
+61307c	a0	invalid	7c	encoding/hex: invalid byte: U+007C '|'
+61307d	a0	invalid	7d	encoding/hex: invalid byte: U+007D '}'
+61307e	a0	invalid	7e	encoding/hex: invalid byte: U+007E '~'
+61307f	a0	invalid	7f	encoding/hex: invalid byte: U+007F
+613080	a0	invalid	80	encoding/hex: invalid byte: U+0080
+613081	a0	invalid	81	encoding/hex: invalid byte: U+0081
+613082	a0	invalid	82	encoding/hex: invalid byte: U+0082
+613083	a0	invalid	83	encoding/hex: invalid byte: U+0083
+613084	a0	invalid	84	encoding/hex: invalid byte: U+0084
+613085	a0	invalid	85	encoding/hex: invalid byte: U+0085
+613086	a0	invalid	86	encoding/hex: invalid byte: U+0086
+613087	a0	invalid	87	encoding/hex: invalid byte: U+0087
+613088	a0	invalid	88	encoding/hex: invalid byte: U+0088
+613089	a0	invalid	89	encoding/hex: invalid byte: U+0089
+61308a	a0	invalid	8a	encoding/hex: invalid byte: U+008A
+61308b	a0	invalid	8b	encoding/hex: invalid byte: U+008B
+61308c	a0	invalid	8c	encoding/hex: invalid byte: U+008C
+61308d	a0	invalid	8d	encoding/hex: invalid byte: U+008D
+61308e	a0	invalid	8e	encoding/hex: invalid byte: U+008E
+61308f	a0	invalid	8f	encoding/hex: invalid byte: U+008F
+613090	a0	invalid	90	encoding/hex: invalid byte: U+0090
+613091	a0	invalid	91	encoding/hex: invalid byte: U+0091
+613092	a0	invalid	92	encoding/hex: invalid byte: U+0092
+613093	a0	invalid	93	encoding/hex: invalid byte: U+0093
+613094	a0	invalid	94	encoding/hex: invalid byte: U+0094
+613095	a0	invalid	95	encoding/hex: invalid byte: U+0095
+613096	a0	invalid	96	encoding/hex: invalid byte: U+0096
+613097	a0	invalid	97	encoding/hex: invalid byte: U+0097
+613098	a0	invalid	98	encoding/hex: invalid byte: U+0098
+613099	a0	invalid	99	encoding/hex: invalid byte: U+0099
+61309a	a0	invalid	9a	encoding/hex: invalid byte: U+009A
+61309b	a0	invalid	9b	encoding/hex: invalid byte: U+009B
+61309c	a0	invalid	9c	encoding/hex: invalid byte: U+009C
+61309d	a0	invalid	9d	encoding/hex: invalid byte: U+009D
+61309e	a0	invalid	9e	encoding/hex: invalid byte: U+009E
+61309f	a0	invalid	9f	encoding/hex: invalid byte: U+009F
+6130a0	a0	invalid	a0	encoding/hex: invalid byte: U+00A0
+6130a1	a0	invalid	a1	encoding/hex: invalid byte: U+00A1 '¡'
+6130a2	a0	invalid	a2	encoding/hex: invalid byte: U+00A2 '¢'
+6130a3	a0	invalid	a3	encoding/hex: invalid byte: U+00A3 '£'
+6130a4	a0	invalid	a4	encoding/hex: invalid byte: U+00A4 '¤'
+6130a5	a0	invalid	a5	encoding/hex: invalid byte: U+00A5 '¥'
+6130a6	a0	invalid	a6	encoding/hex: invalid byte: U+00A6 '¦'
+6130a7	a0	invalid	a7	encoding/hex: invalid byte: U+00A7 '§'
+6130a8	a0	invalid	a8	encoding/hex: invalid byte: U+00A8 '¨'
+6130a9	a0	invalid	a9	encoding/hex: invalid byte: U+00A9 '©'
+6130aa	a0	invalid	aa	encoding/hex: invalid byte: U+00AA 'ª'
+6130ab	a0	invalid	ab	encoding/hex: invalid byte: U+00AB '«'
+6130ac	a0	invalid	ac	encoding/hex: invalid byte: U+00AC '¬'
+6130ad	a0	invalid	ad	encoding/hex: invalid byte: U+00AD
+6130ae	a0	invalid	ae	encoding/hex: invalid byte: U+00AE '®'
+6130af	a0	invalid	af	encoding/hex: invalid byte: U+00AF '¯'
+6130b0	a0	invalid	b0	encoding/hex: invalid byte: U+00B0 '°'
+6130b1	a0	invalid	b1	encoding/hex: invalid byte: U+00B1 '±'
+6130b2	a0	invalid	b2	encoding/hex: invalid byte: U+00B2 '²'
+6130b3	a0	invalid	b3	encoding/hex: invalid byte: U+00B3 '³'
+6130b4	a0	invalid	b4	encoding/hex: invalid byte: U+00B4 '´'
+6130b5	a0	invalid	b5	encoding/hex: invalid byte: U+00B5 'µ'
+6130b6	a0	invalid	b6	encoding/hex: invalid byte: U+00B6 '¶'
+6130b7	a0	invalid	b7	encoding/hex: invalid byte: U+00B7 '·'
+6130b8	a0	invalid	b8	encoding/hex: invalid byte: U+00B8 '¸'
+6130b9	a0	invalid	b9	encoding/hex: invalid byte: U+00B9 '¹'
+6130ba	a0	invalid	ba	encoding/hex: invalid byte: U+00BA 'º'
+6130bb	a0	invalid	bb	encoding/hex: invalid byte: U+00BB '»'
+6130bc	a0	invalid	bc	encoding/hex: invalid byte: U+00BC '¼'
+6130bd	a0	invalid	bd	encoding/hex: invalid byte: U+00BD '½'
+6130be	a0	invalid	be	encoding/hex: invalid byte: U+00BE '¾'
+6130bf	a0	invalid	bf	encoding/hex: invalid byte: U+00BF '¿'
+6130c0	a0	invalid	c0	encoding/hex: invalid byte: U+00C0 'À'
+6130c1	a0	invalid	c1	encoding/hex: invalid byte: U+00C1 'Á'
+6130c2	a0	invalid	c2	encoding/hex: invalid byte: U+00C2 'Â'
+6130c3	a0	invalid	c3	encoding/hex: invalid byte: U+00C3 'Ã'
+6130c4	a0	invalid	c4	encoding/hex: invalid byte: U+00C4 'Ä'
+6130c5	a0	invalid	c5	encoding/hex: invalid byte: U+00C5 'Å'
+6130c6	a0	invalid	c6	encoding/hex: invalid byte: U+00C6 'Æ'
+6130c7	a0	invalid	c7	encoding/hex: invalid byte: U+00C7 'Ç'
+6130c8	a0	invalid	c8	encoding/hex: invalid byte: U+00C8 'È'
+6130c9	a0	invalid	c9	encoding/hex: invalid byte: U+00C9 'É'
+6130ca	a0	invalid	ca	encoding/hex: invalid byte: U+00CA 'Ê'
+6130cb	a0	invalid	cb	encoding/hex: invalid byte: U+00CB 'Ë'
+6130cc	a0	invalid	cc	encoding/hex: invalid byte: U+00CC 'Ì'
+6130cd	a0	invalid	cd	encoding/hex: invalid byte: U+00CD 'Í'
+6130ce	a0	invalid	ce	encoding/hex: invalid byte: U+00CE 'Î'
+6130cf	a0	invalid	cf	encoding/hex: invalid byte: U+00CF 'Ï'
+6130d0	a0	invalid	d0	encoding/hex: invalid byte: U+00D0 'Ð'
+6130d1	a0	invalid	d1	encoding/hex: invalid byte: U+00D1 'Ñ'
+6130d2	a0	invalid	d2	encoding/hex: invalid byte: U+00D2 'Ò'
+6130d3	a0	invalid	d3	encoding/hex: invalid byte: U+00D3 'Ó'
+6130d4	a0	invalid	d4	encoding/hex: invalid byte: U+00D4 'Ô'
+6130d5	a0	invalid	d5	encoding/hex: invalid byte: U+00D5 'Õ'
+6130d6	a0	invalid	d6	encoding/hex: invalid byte: U+00D6 'Ö'
+6130d7	a0	invalid	d7	encoding/hex: invalid byte: U+00D7 '×'
+6130d8	a0	invalid	d8	encoding/hex: invalid byte: U+00D8 'Ø'
+6130d9	a0	invalid	d9	encoding/hex: invalid byte: U+00D9 'Ù'
+6130da	a0	invalid	da	encoding/hex: invalid byte: U+00DA 'Ú'
+6130db	a0	invalid	db	encoding/hex: invalid byte: U+00DB 'Û'
+6130dc	a0	invalid	dc	encoding/hex: invalid byte: U+00DC 'Ü'
+6130dd	a0	invalid	dd	encoding/hex: invalid byte: U+00DD 'Ý'
+6130de	a0	invalid	de	encoding/hex: invalid byte: U+00DE 'Þ'
+6130df	a0	invalid	df	encoding/hex: invalid byte: U+00DF 'ß'
+6130e0	a0	invalid	e0	encoding/hex: invalid byte: U+00E0 'à'
+6130e1	a0	invalid	e1	encoding/hex: invalid byte: U+00E1 'á'
+6130e2	a0	invalid	e2	encoding/hex: invalid byte: U+00E2 'â'
+6130e3	a0	invalid	e3	encoding/hex: invalid byte: U+00E3 'ã'
+6130e4	a0	invalid	e4	encoding/hex: invalid byte: U+00E4 'ä'
+6130e5	a0	invalid	e5	encoding/hex: invalid byte: U+00E5 'å'
+6130e6	a0	invalid	e6	encoding/hex: invalid byte: U+00E6 'æ'
+6130e7	a0	invalid	e7	encoding/hex: invalid byte: U+00E7 'ç'
+6130e8	a0	invalid	e8	encoding/hex: invalid byte: U+00E8 'è'
+6130e9	a0	invalid	e9	encoding/hex: invalid byte: U+00E9 'é'
+6130ea	a0	invalid	ea	encoding/hex: invalid byte: U+00EA 'ê'
+6130eb	a0	invalid	eb	encoding/hex: invalid byte: U+00EB 'ë'
+6130ec	a0	invalid	ec	encoding/hex: invalid byte: U+00EC 'ì'
+6130ed	a0	invalid	ed	encoding/hex: invalid byte: U+00ED 'í'
+6130ee	a0	invalid	ee	encoding/hex: invalid byte: U+00EE 'î'
+6130ef	a0	invalid	ef	encoding/hex: invalid byte: U+00EF 'ï'
+6130f0	a0	invalid	f0	encoding/hex: invalid byte: U+00F0 'ð'
+6130f1	a0	invalid	f1	encoding/hex: invalid byte: U+00F1 'ñ'
+6130f2	a0	invalid	f2	encoding/hex: invalid byte: U+00F2 'ò'
+6130f3	a0	invalid	f3	encoding/hex: invalid byte: U+00F3 'ó'
+6130f4	a0	invalid	f4	encoding/hex: invalid byte: U+00F4 'ô'
+6130f5	a0	invalid	f5	encoding/hex: invalid byte: U+00F5 'õ'
+6130f6	a0	invalid	f6	encoding/hex: invalid byte: U+00F6 'ö'
+6130f7	a0	invalid	f7	encoding/hex: invalid byte: U+00F7 '÷'
+6130f8	a0	invalid	f8	encoding/hex: invalid byte: U+00F8 'ø'
+6130f9	a0	invalid	f9	encoding/hex: invalid byte: U+00F9 'ù'
+6130fa	a0	invalid	fa	encoding/hex: invalid byte: U+00FA 'ú'
+6130fb	a0	invalid	fb	encoding/hex: invalid byte: U+00FB 'û'
+6130fc	a0	invalid	fc	encoding/hex: invalid byte: U+00FC 'ü'
+6130fd	a0	invalid	fd	encoding/hex: invalid byte: U+00FD 'ý'
+6130fe	a0	invalid	fe	encoding/hex: invalid byte: U+00FE 'þ'
+6130ff	a0	invalid	ff	encoding/hex: invalid byte: U+00FF 'ÿ'

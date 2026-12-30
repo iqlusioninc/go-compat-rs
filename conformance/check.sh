@@ -9,6 +9,7 @@ test "$(go env GOVERSION)" = "$GOTOOLCHAIN"
 go run conformance/big/main.go | cmp - crates/big/tests/fixtures/set-string.tsv
 go run conformance/binary/main.go | cmp - crates/binary/tests/fixtures/varint.tsv
 go run conformance/gc/main.go | cmp - crates/gc/tests/fixtures/amd64.tsv
+go run conformance/hex/main.go | cmp - crates/hex/tests/fixtures/decode.tsv
 go run conformance/strings/main.go | cmp - crates/strings/tests/fixtures/go.tsv
 go run conformance/strings/main.go --tables | cmp - crates/strings/src/fold.rs
 bash conformance/time/check.sh
