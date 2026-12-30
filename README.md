@@ -14,12 +14,13 @@ in [conformance](conformance) record reference results for the Rust tests.
 | [`go-compat-binary`](crates/binary) | Reading and writing 64-bit varints with Go's byte counts and overflow handling | Go 1.26.10 `encoding/binary` |
 | [`go-compat-hex`](crates/hex) | Validating hex bytes or decoding with a partial result and Go's first error | Go 1.26.10 `encoding/hex` |
 | [`go-compat-net`](crates/net) | Splitting a host and port into borrowed text or raw bytes with Go diagnostics | Go 1.26.10 `net.SplitHostPort` |
+| [`go-compat-url`](crates/url) | Escaping path segments and query components and decoding them into raw bytes | Go 1.26.10 `net/url` |
 | [`go-compat-time`](crates/time) | Parsing signed durations and RFC 3339 timestamps and formatting UTC instants | Go 1.26.10 `time.ParseDuration`, `time.Parse`, `time.Time.Format` and `String` |
 
-All crates support `no_std`. JSON, strings, time formatting, hex decoding, arbitrary
-precision integers and formatting `strconv` errors need `alloc`. The compiler, binary, net and hex crates have no
-dependencies. The workspace targets Rust 1.88 or newer and is available
-as a Git dependency.
+All crates support `no_std`. JSON, strings, time formatting, URL encoding,
+hex decoding, arbitrary precision integers and formatting `strconv` errors
+need `alloc`. The compiler, binary, net and hex crates have no dependencies.
+The workspace targets Rust 1.88 or newer and is available as a Git dependency.
 
 ## Try it in a Rust project
 
@@ -118,6 +119,15 @@ Go-style string literals, `quote_bytes` accepts a byte slice directly.
 `uppercase_bytes` applies simple uppercase directly to raw bytes.
 The string crate regenerates its fold, uppercase and print tables from
 Go in CI.
+
+## Escape one URL component
+
+Use `go_compat_url::path_escape` for one path segment and `query_escape`
+for a query key or value. In a query, a space becomes `+` and a plus sign
+becomes `%2B`. In a path, the same space becomes `%20` and the plus sign
+stays literal. Both decoders preserve arbitrary bytes and borrow unchanged
+input. A malformed escape returns the first offending bytes.
+The [URL comparison](conformance/url) covers every possible escaped byte.
 
 ## Work with Go timestamps
 

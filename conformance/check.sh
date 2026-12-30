@@ -24,3 +24,4 @@ for topic in bytes fields float normalize scan; do
 done
 go run conformance/json/structs/main.go | cmp - crates/json/tests/fixtures/structs.tsv
 go run conformance/json/structs/main.go --methods | cmp - crates/json/tests/fixtures/struct-methods.tsv
+go run conformance/url/main.go | cmp - crates/url/tests/fixtures/components.tsv
