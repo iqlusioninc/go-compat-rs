@@ -11,3 +11,6 @@ No Go implementation or Go runtime is linked into the Rust crates.
 
 The string carrier and tests adapt celestiaorg/celestia-rs. See
 crates/strings/NOTICE for sources and additional data licenses.
+
+The integer scanner adapts code from iqlusioninc/cosmos-sdk-rs and
+celestiaorg/celestia-rs under Apache-2.0 OR MIT. See crates/big/NOTICE.

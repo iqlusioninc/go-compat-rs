@@ -8,9 +8,10 @@ in [conformance](conformance) record reference results for the Rust tests.
 | --- | --- | --- |
 | [`go-compat-json`](crates/json) | Scanning JSON, preserving duplicate fields and number spellings, and matching Go's encoded bytes | Go 1.26.10 `encoding/json` with `GOEXPERIMENT=nojsonv2` |
 | [`go-compat-gc`](crates/gc) | Matching compiled float64 conversions to int64 and uint64, including out-of-range values | Go 1.26.10 gc on amd64, `GOAMD64=v1` |
-| [go-compat-strings](crates/strings) | Preserving arbitrary string bytes, quoting, and comparing strings with Unicode simple folding | Go 1.26.10, Unicode 15.0.0 |
+| [`go-compat-strings`](crates/strings) | Preserving arbitrary string bytes, quoting, and comparing strings with Unicode simple folding | Go 1.26.10, Unicode 15.0.0 |
+| [`go-compat-big`](crates/big) | Parsing integer literals with inferred or decimal bases and an optional significant digit limit | Go 1.26.10 `math/big.Int.SetString` |
 
-All crates support `no_std`. JSON and strings need `alloc`. The compiler crate has no
+All crates support `no_std`. JSON, strings and integer parsing need `alloc`. The compiler crate has no
 dependencies. The workspace targets Rust 1.88 or newer and is available
 as a Git dependency.
 
@@ -33,6 +34,14 @@ For raw Go string bytes, `encode_string` writes one replacement escape
 per invalid byte. To find a single document in a stream, `decode::first_value`
 returns its span. The [JSON comparison guide](conformance/json/README.md)
 covers field matching, byte slices, syntax errors and number formatting.
+
+## Parse integer literals
+
+Choose `Base::Auto` to accept Go literal prefixes and separators or
+`Base::Ten` for decimal text. `parse_bounded` checks the whole syntax
+and limits how many significant digits reach the integer conversion.
+Leading zeroes do not count. The [Go comparison](conformance/big)
+exercises both grammars.
 
 ## Preserve arbitrary bytes
 

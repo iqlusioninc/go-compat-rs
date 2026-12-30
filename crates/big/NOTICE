@@ -1,0 +1,6 @@
+The integer scanner adapts iqlusioninc/cosmos-sdk-rs, Copyright 2026
+iqlusion, licensed under Apache-2.0 OR MIT. See crates/math/src/parse.rs
+at commit 3202c30b5e34c7cee8d828cb6495e21cbc4a76ad.
+
+The conformance program uses the Go standard library to record behavior.
+No Go implementation or Go runtime is linked into the Rust crate.
