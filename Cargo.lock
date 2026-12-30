@@ -15,6 +15,13 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "72b3254f16251a8381aa12e40e3c4d2f0199f8c6508fbecb9d91f575e0fbb8c6"
 
 [[package]]
+name = "go-compat-base64"
+version = "0.1.0"
+dependencies = [
+ "hex",
+]
+
+[[package]]
 name = "go-compat-big"
 version = "0.1.0"
 dependencies = [
@@ -38,6 +45,7 @@ name = "go-compat-json"
 version = "0.1.0"
 dependencies = [
  "base64",
+ "go-compat-base64",
  "go-compat-strings",
  "hex",
  "serde_json",

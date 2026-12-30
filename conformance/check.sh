@@ -6,6 +6,7 @@ export GOWORK=off GOEXPERIMENT=nojsonv2 GOAMD64=v1 GOMAXPROCS=2
 export GOTOOLCHAIN=go1.26.10
 test "$(go env GOARCH)" = amd64
 test "$(go env GOVERSION)" = "$GOTOOLCHAIN"
+go run conformance/base64/main.go | cmp - crates/base64/tests/fixtures/decode.tsv
 go run conformance/big/main.go | cmp - crates/big/tests/fixtures/set-string.tsv
 go run conformance/binary/main.go | cmp - crates/binary/tests/fixtures/varint.tsv
 go run conformance/binary/stream/main.go | cmp - crates/binary/tests/fixtures/read-varint.tsv

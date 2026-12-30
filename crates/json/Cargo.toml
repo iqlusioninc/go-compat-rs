@@ -12,6 +12,7 @@ publish.workspace = true
 workspace = true
 
 [dependencies]
+go-compat-base64 = { path = "../base64" }
 zmij = { version = "1", default-features = false }
 
 [dev-dependencies]
