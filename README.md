@@ -31,7 +31,7 @@ that shared types come from a single copy of each crate.
 
 ```toml
 [dependencies]
-go-compat-json = { git = "https://github.com/iqlusioninc/go-compat-rs", rev = "34163a8b5556fcdb0279010d4ee4e9bfdc70c526" }
+go-compat-json = { git = "https://github.com/iqlusioninc/go-compat-rs", rev = "31d0759ed0ed23757477954804e1573ead7d0eee" }
 ```
 
 Save the following as `src/main.rs` and run `cargo run`. Building a
@@ -52,9 +52,9 @@ This standalone example combines three crates. Add them under
 `[dependencies]` in a Rust 2024 project and run the example as `src/main.rs`.
 
 ```toml
-go-compat-strconv = { git = "https://github.com/iqlusioninc/go-compat-rs", rev = "34163a8b5556fcdb0279010d4ee4e9bfdc70c526" }
-go-compat-time = { git = "https://github.com/iqlusioninc/go-compat-rs", rev = "34163a8b5556fcdb0279010d4ee4e9bfdc70c526" }
-go-compat-url = { git = "https://github.com/iqlusioninc/go-compat-rs", rev = "34163a8b5556fcdb0279010d4ee4e9bfdc70c526" }
+go-compat-strconv = { git = "https://github.com/iqlusioninc/go-compat-rs", rev = "31d0759ed0ed23757477954804e1573ead7d0eee" }
+go-compat-time = { git = "https://github.com/iqlusioninc/go-compat-rs", rev = "31d0759ed0ed23757477954804e1573ead7d0eee" }
+go-compat-url = { git = "https://github.com/iqlusioninc/go-compat-rs", rev = "31d0759ed0ed23757477954804e1573ead7d0eee" }
 ```
 
 ```rust
@@ -188,6 +188,30 @@ characters to match Go's Unicode 15.0.0 classifications. `is_letter` uses
 the Unicode Letter category in place of Rust's `char::is_alphabetic`.
 `is_digit` uses the decimal digit category in place of `char::is_numeric`.
 
+Add the string crate under `[dependencies]`. This example trims two kinds
+of Unicode space and preserves the invalid byte inside the field.
+
+```toml
+go-compat-strings = { git = "https://github.com/iqlusioninc/go-compat-rs", rev = "31d0759ed0ed23757477954804e1573ead7d0eee" }
+```
+
+```rust
+fn main() {
+    use go_compat_strings::{from_go_bytes, is_digit, is_letter, to_go_bytes, trim_space_bytes};
+
+    // A non-breaking space on the left and an ideographic space on the right.
+    let field = trim_space_bytes(b"\xc2\xa0x\xff\xe3\x80\x80");
+    assert_eq!(field, b"x\xff");
+    let text = from_go_bytes(field);
+    assert_eq!(to_go_bytes(&text).as_ref(), field);
+
+    assert!(is_letter('東'));
+    assert!(is_digit('٩'));
+    assert!(!is_letter('Ⅳ'));
+    assert!(!is_digit('½'));
+}
+```
+
 ## Escape one URL component
 
 Use `go_compat_url::path_escape` for one path segment and `query_escape`
@@ -218,13 +242,22 @@ Choose the module that matches the Go program you need to reproduce.
 Both modules run on any supported Rust target. They model run-time
 conversions. Go constant evaluation follows separate rules.
 
-```rust
-use go_compat_gc::{amd64, arm64};
+Add the compiler crate under `[dependencies]` to run both conversions
+on the same machine.
 
-assert_eq!(amd64::f64_to_u64(-1.0), u64::MAX);
-assert_eq!(arm64::f64_to_u64(-1.0), 0);
-assert_eq!(amd64::f64_to_i64(f64::INFINITY), i64::MIN);
-assert_eq!(arm64::f64_to_i64(f64::INFINITY), i64::MAX);
+```toml
+go-compat-gc = { git = "https://github.com/iqlusioninc/go-compat-rs", rev = "31d0759ed0ed23757477954804e1573ead7d0eee" }
+```
+
+```rust
+fn main() {
+    use go_compat_gc::{amd64, arm64};
+
+    assert_eq!(amd64::f64_to_u64(-1.0), u64::MAX);
+    assert_eq!(arm64::f64_to_u64(-1.0), 0);
+    assert_eq!(amd64::f64_to_i64(f64::INFINITY), i64::MIN);
+    assert_eq!(arm64::f64_to_i64(f64::INFINITY), i64::MAX);
+}
 ```
 
 The [compiler comparisons](conformance/gc) cover both targets at the
