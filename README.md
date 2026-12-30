@@ -10,10 +10,11 @@ in [conformance](conformance) record reference results for the Rust tests.
 | [`go-compat-gc`](crates/gc) | Matching compiled float64 conversions to int64 and uint64, including out-of-range values | Go 1.26.10 gc on amd64, `GOAMD64=v1` |
 | [`go-compat-strings`](crates/strings) | Preserving arbitrary string bytes, quoting, and comparing strings with Unicode simple folding | Go 1.26.10, Unicode 15.0.0 |
 | [`go-compat-big`](crates/big) | Parsing integer literals with inferred or decimal bases and an optional significant digit limit | Go 1.26.10 `math/big.Int.SetString` |
+| [`go-compat-binary`](crates/binary) | Reading and writing 64-bit slice varints with Go's byte counts and overflow handling | Go 1.26.10 `encoding/binary` |
 | [`go-compat-time`](crates/time) | Parsing signed durations from text or raw bytes and formatting nanoseconds | Go 1.26.10 `time.ParseDuration` and `time.Duration.String` |
 
-All crates support `no_std`. JSON, strings, durations and integer parsing need `alloc`. The compiler crate has no
-dependencies. The workspace targets Rust 1.88 or newer and is available
+All crates support `no_std`. JSON, strings, durations and integer parsing
+need `alloc`. The compiler and binary crates have no dependencies. The workspace targets Rust 1.88 or newer and is available
 as a Git dependency.
 
 ## Choose the representation before decoding
@@ -42,6 +43,15 @@ quoted numbers, and error ordering. A `Type::TextMethod` callback can
 interpret a field whose Go unmarshaler first reads a fresh string.
 The [struct comparison](conformance/json/structs) shows the supported
 methods and how to regenerate both sets of examples.
+
+## Read binary varints
+
+`uvarint` and `varint` consume one value from a slice. The Go slice
+functions accept non-minimal encodings. A caller requiring canonical
+bytes can compare the returned length with `encoded_uvarint_len` or
+`encoded_varint_len`. Short destinations return `BufferTooSmall` before
+any writes. The [varint comparison](conformance/binary) covers signed
+limits and the distinction between incomplete and overflowing inputs.
 
 ## Parse integer literals
 

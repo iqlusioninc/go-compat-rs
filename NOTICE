@@ -20,3 +20,6 @@ See crates/time/NOTICE and crates/time/LICENSE-GO for attribution.
 
 The typed JSON decoder adapts work from iqlusioninc/gaia-rs and
 iqlusioninc/cosmos-sdk-rs. See crates/json/NOTICE-STRUCTS.
+
+The binary varint encoder adapts celestiaorg/celestia-rs.
+See crates/binary/NOTICE for attribution.

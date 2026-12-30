@@ -1,0 +1,7 @@
+The varint length calculation, signed encoding and byte packing adapt
+celestiaorg/celestia-rs, Copyright 2026 Rootul Patel, licensed under
+Apache-2.0 OR MIT. See crates/tier-0-primitives/encoding/src/varint.rs
+at commit 004f0a75aaf14b929cb76d714babb889d2b5edb3.
+
+The conformance generator records the Go standard library's behavior.
+No Go implementation or Go runtime is linked into this crate.
