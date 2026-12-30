@@ -1,0 +1,301 @@
+operation	bit_size	base	input_hex	value	status	diagnostic
+ParseUint	64	10		0	syntax	strconv.ParseUint: parsing "": invalid syntax
+ParseInt	64	10		0	syntax	strconv.ParseInt: parsing "": invalid syntax
+ParseUint	64	10	2b	0	syntax	strconv.ParseUint: parsing "+": invalid syntax
+ParseInt	64	10	2b	0	syntax	strconv.ParseInt: parsing "+": invalid syntax
+ParseUint	64	10	2d	0	syntax	strconv.ParseUint: parsing "-": invalid syntax
+ParseInt	64	10	2d	0	syntax	strconv.ParseInt: parsing "-": invalid syntax
+ParseUint	64	10	30	0	ok	-
+ParseInt	64	10	30	0	ok	-
+ParseUint	64	10	2d30	0	syntax	strconv.ParseUint: parsing "-0": invalid syntax
+ParseInt	64	10	2d30	0	ok	-
+ParseUint	64	10	2b30	0	syntax	strconv.ParseUint: parsing "+0": invalid syntax
+ParseInt	64	10	2b30	0	ok	-
+ParseUint	64	10	3130	10	ok	-
+ParseInt	64	10	3130	10	ok	-
+ParseUint	64	10	303037	7	ok	-
+ParseInt	64	10	303037	7	ok	-
+ParseUint	64	10	3038	8	ok	-
+ParseInt	64	10	3038	8	ok	-
+ParseUint	64	10	30783131	0	syntax	strconv.ParseUint: parsing "0x11": invalid syntax
+ParseInt	64	10	30783131	0	syntax	strconv.ParseInt: parsing "0x11": invalid syntax
+ParseUint	64	10	315f303030	0	syntax	strconv.ParseUint: parsing "1_000": invalid syntax
+ParseInt	64	10	315f303030	0	syntax	strconv.ParseInt: parsing "1_000": invalid syntax
+ParseUint	64	10	2034	0	syntax	strconv.ParseUint: parsing " 4": invalid syntax
+ParseInt	64	10	2034	0	syntax	strconv.ParseInt: parsing " 4": invalid syntax
+ParseUint	64	10	3420	0	syntax	strconv.ParseUint: parsing "4 ": invalid syntax
+ParseInt	64	10	3420	0	syntax	strconv.ParseInt: parsing "4 ": invalid syntax
+ParseUint	64	10	312e30	0	syntax	strconv.ParseUint: parsing "1.0": invalid syntax
+ParseInt	64	10	312e30	0	syntax	strconv.ParseInt: parsing "1.0": invalid syntax
+ParseUint	64	10	316533	0	syntax	strconv.ParseUint: parsing "1e3": invalid syntax
+ParseInt	64	10	316533	0	syntax	strconv.ParseInt: parsing "1e3": invalid syntax
+ParseUint	64	10	3178	0	syntax	strconv.ParseUint: parsing "1x": invalid syntax
+ParseInt	64	10	3178	0	syntax	strconv.ParseInt: parsing "1x": invalid syntax
+ParseUint	64	10	efbc91	0	syntax	strconv.ParseUint: parsing "１": invalid syntax
+ParseInt	64	10	efbc91	0	syntax	strconv.ParseInt: parsing "１": invalid syntax
+ParseUint	64	10	e2889231	0	syntax	strconv.ParseUint: parsing "−1": invalid syntax
+ParseInt	64	10	e2889231	0	syntax	strconv.ParseInt: parsing "−1": invalid syntax
+ParseUint	64	10	ff	0	syntax	strconv.ParseUint: parsing "\xff": invalid syntax
+ParseInt	64	10	ff	0	syntax	strconv.ParseInt: parsing "\xff": invalid syntax
+ParseUint	64	10	3030ff	0	syntax	strconv.ParseUint: parsing "00\xff": invalid syntax
+ParseInt	64	10	3030ff	0	syntax	strconv.ParseInt: parsing "00\xff": invalid syntax
+ParseUint	64	10	610062	0	syntax	strconv.ParseUint: parsing "a\x00b": invalid syntax
+ParseInt	64	10	610062	0	syntax	strconv.ParseInt: parsing "a\x00b": invalid syntax
+ParseUint	64	10	090a0d	0	syntax	strconv.ParseUint: parsing "\t\n\r": invalid syntax
+ParseInt	64	10	090a0d	0	syntax	strconv.ParseInt: parsing "\t\n\r": invalid syntax
+ParseUint	64	10	78225c	0	syntax	strconv.ParseUint: parsing "x\"\\": invalid syntax
+ParseInt	64	10	78225c	0	syntax	strconv.ParseInt: parsing "x\"\\": invalid syntax
+ParseUint	64	10	61c2ad	0	syntax	strconv.ParseUint: parsing "a\u00ad": invalid syntax
+ParseInt	64	10	61c2ad	0	syntax	strconv.ParseInt: parsing "a\u00ad": invalid syntax
+ParseUint	64	10	f3b08080	0	syntax	strconv.ParseUint: parsing "\U000f0000": invalid syntax
+ParseInt	64	10	f3b08080	0	syntax	strconv.ParseInt: parsing "\U000f0000": invalid syntax
+ParseUint	64	10	e282	0	syntax	strconv.ParseUint: parsing "\xe2\x82": invalid syntax
+ParseInt	64	10	e282	0	syntax	strconv.ParseInt: parsing "\xe2\x82": invalid syntax
+ParseUint	64	10	3030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303035	5	ok	-
+ParseInt	64	10	3030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303035	5	ok	-
+ParseUint	64	10	39323233333732303336383534373735383037	9223372036854775807	ok	-
+ParseInt	64	10	39323233333732303336383534373735383037	9223372036854775807	ok	-
+ParseUint	64	10	39323233333732303336383534373735383038	9223372036854775808	ok	-
+ParseInt	64	10	39323233333732303336383534373735383038	9223372036854775807	range	strconv.ParseInt: parsing "9223372036854775808": value out of range
+ParseUint	64	10	3932323333373230333638353437373538303878	0	syntax	strconv.ParseUint: parsing "9223372036854775808x": invalid syntax
+ParseInt	64	10	3932323333373230333638353437373538303878	0	syntax	strconv.ParseInt: parsing "9223372036854775808x": invalid syntax
+ParseUint	64	10	2d39323233333732303336383534373735383038	0	syntax	strconv.ParseUint: parsing "-9223372036854775808": invalid syntax
+ParseInt	64	10	2d39323233333732303336383534373735383038	-9223372036854775808	ok	-
+ParseUint	64	10	2d39323233333732303336383534373735383039	0	syntax	strconv.ParseUint: parsing "-9223372036854775809": invalid syntax
+ParseInt	64	10	2d39323233333732303336383534373735383039	-9223372036854775808	range	strconv.ParseInt: parsing "-9223372036854775809": value out of range
+ParseUint	64	10	3138343436373434303733373039353531363135	18446744073709551615	ok	-
+ParseInt	64	10	3138343436373434303733373039353531363135	9223372036854775807	range	strconv.ParseInt: parsing "18446744073709551615": value out of range
+ParseUint	64	10	313834343637343430373337303935353136313578	0	syntax	strconv.ParseUint: parsing "18446744073709551615x": invalid syntax
+ParseInt	64	10	313834343637343430373337303935353136313578	0	syntax	strconv.ParseInt: parsing "18446744073709551615x": invalid syntax
+ParseUint	64	10	3138343436373434303733373039353531363136	18446744073709551615	range	strconv.ParseUint: parsing "18446744073709551616": value out of range
+ParseInt	64	10	3138343436373434303733373039353531363136	9223372036854775807	range	strconv.ParseInt: parsing "18446744073709551616": value out of range
+ParseUint	64	10	313834343637343430373337303935353136313678	18446744073709551615	range	strconv.ParseUint: parsing "18446744073709551616x": value out of range
+ParseInt	64	10	313834343637343430373337303935353136313678	9223372036854775807	range	strconv.ParseInt: parsing "18446744073709551616x": value out of range
+ParseUint	64	10	2d31383434363734343037333730393535313631363078	0	syntax	strconv.ParseUint: parsing "-184467440737095516160x": invalid syntax
+ParseInt	64	10	2d31383434363734343037333730393535313631363078	-9223372036854775808	range	strconv.ParseInt: parsing "-184467440737095516160x": value out of range
+ParseUint	0	10	39323233333732303336383534373735383038	9223372036854775808	ok	-
+ParseInt	0	10	39323233333732303336383534373735383038	9223372036854775807	range	strconv.ParseInt: parsing "9223372036854775808": value out of range
+ParseUint	0	10	3138343436373434303733373039353531363135	18446744073709551615	ok	-
+ParseInt	0	10	3138343436373434303733373039353531363135	9223372036854775807	range	strconv.ParseInt: parsing "18446744073709551615": value out of range
+ParseUint	1	10	30	0	ok	-
+ParseInt	1	10	30	0	ok	-
+ParseUint	1	10	31	1	ok	-
+ParseInt	1	10	31	0	range	strconv.ParseInt: parsing "1": value out of range
+ParseUint	1	10	2d31	0	syntax	strconv.ParseUint: parsing "-1": invalid syntax
+ParseInt	1	10	2d31	-1	ok	-
+ParseUint	1	10	2d32	0	syntax	strconv.ParseUint: parsing "-2": invalid syntax
+ParseInt	1	10	2d32	-1	ok	-
+ParseUint	1	10	2d3278	0	syntax	strconv.ParseUint: parsing "-2x": invalid syntax
+ParseInt	1	10	2d3278	-1	ok	-
+ParseUint	1	10	3278	1	range	strconv.ParseUint: parsing "2x": value out of range
+ParseInt	1	10	3278	0	range	strconv.ParseInt: parsing "2x": value out of range
+ParseUint	2	10	32	2	ok	-
+ParseInt	2	10	32	1	range	strconv.ParseInt: parsing "2": value out of range
+ParseUint	2	10	3278	0	syntax	strconv.ParseUint: parsing "2x": invalid syntax
+ParseInt	2	10	3278	0	syntax	strconv.ParseInt: parsing "2x": invalid syntax
+ParseUint	2	10	2d33	0	syntax	strconv.ParseUint: parsing "-3": invalid syntax
+ParseInt	2	10	2d33	-2	range	strconv.ParseInt: parsing "-3": value out of range
+ParseUint	2	10	2d3878	0	syntax	strconv.ParseUint: parsing "-8x": invalid syntax
+ParseInt	2	10	2d3878	-2	range	strconv.ParseInt: parsing "-8x": value out of range
+ParseUint	8	10	313237	127	ok	-
+ParseInt	8	10	313237	127	ok	-
+ParseUint	8	10	313238	128	ok	-
+ParseInt	8	10	313238	127	range	strconv.ParseInt: parsing "128": value out of range
+ParseUint	8	10	31323878	0	syntax	strconv.ParseUint: parsing "128x": invalid syntax
+ParseInt	8	10	31323878	0	syntax	strconv.ParseInt: parsing "128x": invalid syntax
+ParseUint	8	10	2d313238	0	syntax	strconv.ParseUint: parsing "-128": invalid syntax
+ParseInt	8	10	2d313238	-128	ok	-
+ParseUint	8	10	2d313239	0	syntax	strconv.ParseUint: parsing "-129": invalid syntax
+ParseInt	8	10	2d313239	-128	range	strconv.ParseInt: parsing "-129": value out of range
+ParseUint	8	10	323535	255	ok	-
+ParseInt	8	10	323535	127	range	strconv.ParseInt: parsing "255": value out of range
+ParseUint	8	10	32353578	0	syntax	strconv.ParseUint: parsing "255x": invalid syntax
+ParseInt	8	10	32353578	0	syntax	strconv.ParseInt: parsing "255x": invalid syntax
+ParseUint	8	10	323536	255	range	strconv.ParseUint: parsing "256": value out of range
+ParseInt	8	10	323536	127	range	strconv.ParseInt: parsing "256": value out of range
+ParseUint	8	10	32353678	255	range	strconv.ParseUint: parsing "256x": value out of range
+ParseInt	8	10	32353678	127	range	strconv.ParseInt: parsing "256x": value out of range
+ParseUint	16	10	3332373638	32768	ok	-
+ParseInt	16	10	3332373638	32767	range	strconv.ParseInt: parsing "32768": value out of range
+ParseUint	16	10	3635353335	65535	ok	-
+ParseInt	16	10	3635353335	32767	range	strconv.ParseInt: parsing "65535": value out of range
+ParseUint	16	10	363535333678	65535	range	strconv.ParseUint: parsing "65536x": value out of range
+ParseInt	16	10	363535333678	32767	range	strconv.ParseInt: parsing "65536x": value out of range
+ParseUint	32	10	32313437343833363437	2147483647	ok	-
+ParseInt	32	10	32313437343833363437	2147483647	ok	-
+ParseUint	32	10	32313437343833363438	2147483648	ok	-
+ParseInt	32	10	32313437343833363438	2147483647	range	strconv.ParseInt: parsing "2147483648": value out of range
+ParseUint	32	10	3231343734383336343878	0	syntax	strconv.ParseUint: parsing "2147483648x": invalid syntax
+ParseInt	32	10	3231343734383336343878	0	syntax	strconv.ParseInt: parsing "2147483648x": invalid syntax
+ParseUint	32	10	2d32313437343833363438	0	syntax	strconv.ParseUint: parsing "-2147483648": invalid syntax
+ParseInt	32	10	2d32313437343833363438	-2147483648	ok	-
+ParseUint	32	10	2d32313437343833363439	0	syntax	strconv.ParseUint: parsing "-2147483649": invalid syntax
+ParseInt	32	10	2d32313437343833363439	-2147483648	range	strconv.ParseInt: parsing "-2147483649": value out of range
+ParseUint	32	10	34323934393637323935	4294967295	ok	-
+ParseInt	32	10	34323934393637323935	2147483647	range	strconv.ParseInt: parsing "4294967295": value out of range
+ParseUint	32	10	3432393439363732393678	4294967295	range	strconv.ParseUint: parsing "4294967296x": value out of range
+ParseInt	32	10	3432393439363732393678	2147483647	range	strconv.ParseInt: parsing "4294967296x": value out of range
+ParseUint	63	10	34363131363836303138343237333837393034	4611686018427387904	ok	-
+ParseInt	63	10	34363131363836303138343237333837393034	4611686018427387903	range	strconv.ParseInt: parsing "4611686018427387904": value out of range
+ParseUint	63	10	3932323333373230333638353437373538303878	9223372036854775807	range	strconv.ParseUint: parsing "9223372036854775808x": value out of range
+ParseInt	63	10	3932323333373230333638353437373538303878	4611686018427387903	range	strconv.ParseInt: parsing "9223372036854775808x": value out of range
+ParseUint	-1	10		0	syntax	strconv.ParseUint: parsing "": invalid syntax
+ParseInt	-1	10		0	syntax	strconv.ParseInt: parsing "": invalid syntax
+ParseUint	-1	10	2b	0	bit_size	strconv.ParseUint: parsing "+": invalid bit size -1
+ParseInt	-1	10	2b	0	syntax	strconv.ParseInt: parsing "+": invalid syntax
+ParseUint	-1	10	31	0	bit_size	strconv.ParseUint: parsing "1": invalid bit size -1
+ParseInt	-1	10	31	0	bit_size	strconv.ParseInt: parsing "1": invalid bit size -1
+ParseUint	65	10	78	0	bit_size	strconv.ParseUint: parsing "x": invalid bit size 65
+ParseInt	65	10	78	0	bit_size	strconv.ParseInt: parsing "x": invalid bit size 65
+ParseUint	65	10	30	0	bit_size	strconv.ParseUint: parsing "0": invalid bit size 65
+ParseInt	65	10	30	0	bit_size	strconv.ParseInt: parsing "0": invalid bit size 65
+ParseUint	65	10	2d31	0	bit_size	strconv.ParseUint: parsing "-1": invalid bit size 65
+ParseInt	65	10	2d31	0	bit_size	strconv.ParseInt: parsing "-1": invalid bit size 65
+ParseUint	8	0	30	0	ok	-
+ParseInt	8	0	30	0	ok	-
+ParseUint	8	0	5f	0	syntax	strconv.ParseUint: parsing "_": invalid syntax
+ParseInt	8	0	5f	0	syntax	strconv.ParseInt: parsing "_": invalid syntax
+ParseUint	8	0	5f30	0	syntax	strconv.ParseUint: parsing "_0": invalid syntax
+ParseInt	8	0	5f30	0	syntax	strconv.ParseInt: parsing "_0": invalid syntax
+ParseUint	8	0	305f	0	syntax	strconv.ParseUint: parsing "0_": invalid syntax
+ParseInt	8	0	305f	0	syntax	strconv.ParseInt: parsing "0_": invalid syntax
+ParseUint	8	0	305f37	7	ok	-
+ParseInt	8	0	305f37	7	ok	-
+ParseUint	8	0	305f38	0	syntax	strconv.ParseUint: parsing "0_8": invalid syntax
+ParseInt	8	0	305f38	0	syntax	strconv.ParseInt: parsing "0_8": invalid syntax
+ParseUint	8	0	305f30305f31	1	ok	-
+ParseInt	8	0	305f30305f31	1	ok	-
+ParseUint	8	0	305f5f37	0	syntax	strconv.ParseUint: parsing "0__7": invalid syntax
+ParseInt	8	0	305f5f37	0	syntax	strconv.ParseInt: parsing "0__7": invalid syntax
+ParseUint	8	0	303030373737	255	range	strconv.ParseUint: parsing "000777": value out of range
+ParseInt	8	0	303030373737	127	range	strconv.ParseInt: parsing "000777": value out of range
+ParseUint	8	0	303039	0	syntax	strconv.ParseUint: parsing "009": invalid syntax
+ParseInt	8	0	303039	0	syntax	strconv.ParseInt: parsing "009": invalid syntax
+ParseUint	8	0	3062	0	syntax	strconv.ParseUint: parsing "0b": invalid syntax
+ParseInt	8	0	3062	0	syntax	strconv.ParseInt: parsing "0b": invalid syntax
+ParseUint	8	0	3078	0	syntax	strconv.ParseUint: parsing "0x": invalid syntax
+ParseInt	8	0	3078	0	syntax	strconv.ParseInt: parsing "0x": invalid syntax
+ParseUint	8	0	306f	0	syntax	strconv.ParseUint: parsing "0o": invalid syntax
+ParseInt	8	0	306f	0	syntax	strconv.ParseInt: parsing "0o": invalid syntax
+ParseUint	8	0	30585f	0	syntax	strconv.ParseUint: parsing "0X_": invalid syntax
+ParseInt	8	0	30585f	0	syntax	strconv.ParseInt: parsing "0X_": invalid syntax
+ParseUint	8	0	30625f31	1	ok	-
+ParseInt	8	0	30625f31	1	ok	-
+ParseUint	8	0	304231305f3031	9	ok	-
+ParseInt	8	0	304231305f3031	9	ok	-
+ParseUint	8	0	30623132	0	syntax	strconv.ParseUint: parsing "0b12": invalid syntax
+ParseInt	8	0	30623132	0	syntax	strconv.ParseInt: parsing "0b12": invalid syntax
+ParseUint	8	0	304f37	7	ok	-
+ParseInt	8	0	304f37	7	ok	-
+ParseUint	8	0	306f5f37	7	ok	-
+ParseInt	8	0	306f5f37	7	ok	-
+ParseUint	8	0	30785f4666	255	ok	-
+ParseInt	8	0	30785f4666	127	range	strconv.ParseInt: parsing "0x_Ff": value out of range
+ParseUint	8	0	3078665f30	240	ok	-
+ParseInt	8	0	3078665f30	127	range	strconv.ParseInt: parsing "0xf_0": value out of range
+ParseUint	8	0	30785f5f41	0	syntax	strconv.ParseUint: parsing "0x__A": invalid syntax
+ParseInt	8	0	30785f5f41	0	syntax	strconv.ParseInt: parsing "0x__A": invalid syntax
+ParseUint	8	0	3078415f	0	syntax	strconv.ParseUint: parsing "0xA_": invalid syntax
+ParseInt	8	0	3078415f	0	syntax	strconv.ParseInt: parsing "0xA_": invalid syntax
+ParseUint	8	0	307867	0	syntax	strconv.ParseUint: parsing "0xg": invalid syntax
+ParseInt	8	0	307867	0	syntax	strconv.ParseInt: parsing "0xg": invalid syntax
+ParseUint	8	0	2d30783830	0	syntax	strconv.ParseUint: parsing "-0x80": invalid syntax
+ParseInt	8	0	2d30783830	-128	ok	-
+ParseUint	8	0	2b30783830	0	syntax	strconv.ParseUint: parsing "+0x80": invalid syntax
+ParseInt	8	0	2b30783830	127	range	strconv.ParseInt: parsing "+0x80": value out of range
+ParseUint	8	0	2d303737	0	syntax	strconv.ParseUint: parsing "-077": invalid syntax
+ParseInt	8	0	2d303737	-63	ok	-
+ParseUint	8	0	30783130305f	255	range	strconv.ParseUint: parsing "0x100_": value out of range
+ParseInt	8	0	30783130305f	127	range	strconv.ParseInt: parsing "0x100_": value out of range
+ParseUint	8	0	2d3078315f5f3030	0	syntax	strconv.ParseUint: parsing "-0x1__00": invalid syntax
+ParseInt	8	0	2d3078315f5f3030	-128	range	strconv.ParseInt: parsing "-0x1__00": value out of range
+ParseUint	8	0	305f34303078	255	range	strconv.ParseUint: parsing "0_400x": value out of range
+ParseInt	8	0	305f34303078	127	range	strconv.ParseInt: parsing "0_400x": value out of range
+ParseUint	8	0	305f33373778	0	syntax	strconv.ParseUint: parsing "0_377x": invalid syntax
+ParseInt	8	0	305f33373778	0	syntax	strconv.ParseInt: parsing "0_377x": invalid syntax
+ParseUint	8	0	5f323536	255	range	strconv.ParseUint: parsing "_256": value out of range
+ParseInt	8	0	5f323536	127	range	strconv.ParseInt: parsing "_256": value out of range
+ParseUint	8	0	3235365f	255	range	strconv.ParseUint: parsing "256_": value out of range
+ParseInt	8	0	3235365f	127	range	strconv.ParseInt: parsing "256_": value out of range
+ParseUint	8	0	31325f33	123	ok	-
+ParseInt	8	0	31325f33	123	ok	-
+ParseUint	8	0	31325f5f33	0	syntax	strconv.ParseUint: parsing "12__3": invalid syntax
+ParseInt	8	0	31325f5f33	0	syntax	strconv.ParseInt: parsing "12__3": invalid syntax
+ParseUint	8	0	3132335f	0	syntax	strconv.ParseUint: parsing "123_": invalid syntax
+ParseInt	8	0	3132335f	0	syntax	strconv.ParseInt: parsing "123_": invalid syntax
+ParseUint	8	0	2d305f	0	syntax	strconv.ParseUint: parsing "-0_": invalid syntax
+ParseInt	8	0	2d305f	0	syntax	strconv.ParseInt: parsing "-0_": invalid syntax
+ParseUint	8	0	2b5f39	0	syntax	strconv.ParseUint: parsing "+_9": invalid syntax
+ParseInt	8	0	2b5f39	0	syntax	strconv.ParseInt: parsing "+_9": invalid syntax
+ParseUint	8	0	307a313233	0	syntax	strconv.ParseUint: parsing "0z123": invalid syntax
+ParseInt	8	0	307a313233	0	syntax	strconv.ParseInt: parsing "0z123": invalid syntax
+ParseUint	64	1		0	syntax	strconv.ParseUint: parsing "": invalid syntax
+ParseInt	64	1		0	syntax	strconv.ParseInt: parsing "": invalid syntax
+ParseUint	-1	1	2d	0	base	strconv.ParseUint: parsing "-": invalid base 1
+ParseInt	-1	1	2d	0	syntax	strconv.ParseInt: parsing "-": invalid syntax
+ParseUint	-1	1	30	0	base	strconv.ParseUint: parsing "0": invalid base 1
+ParseInt	-1	1	30	0	base	strconv.ParseInt: parsing "0": invalid base 1
+ParseUint	64	-1	313233	0	base	strconv.ParseUint: parsing "123": invalid base -1
+ParseInt	64	-1	313233	0	base	strconv.ParseInt: parsing "123": invalid base -1
+ParseUint	65	37	34	0	base	strconv.ParseUint: parsing "4": invalid base 37
+ParseInt	65	37	34	0	base	strconv.ParseInt: parsing "4": invalid base 37
+ParseUint	8	16	30783130	0	syntax	strconv.ParseUint: parsing "0x10": invalid syntax
+ParseInt	8	16	30783130	0	syntax	strconv.ParseInt: parsing "0x10": invalid syntax
+ParseUint	8	16	415f31	0	syntax	strconv.ParseUint: parsing "A_1": invalid syntax
+ParseInt	8	16	415f31	0	syntax	strconv.ParseInt: parsing "A_1": invalid syntax
+ParseUint	8	16	4646	255	ok	-
+ParseInt	8	16	4646	127	range	strconv.ParseInt: parsing "FF": value out of range
+ParseUint	8	16	2d6666	0	syntax	strconv.ParseUint: parsing "-ff": invalid syntax
+ParseInt	8	16	2d6666	-128	range	strconv.ParseInt: parsing "-ff": value out of range
+ParseUint	3	2	313031	5	ok	-
+ParseInt	3	2	313031	3	range	strconv.ParseInt: parsing "101": value out of range
+ParseUint	3	2	313030317a	7	range	strconv.ParseUint: parsing "1001z": value out of range
+ParseInt	3	2	313030317a	3	range	strconv.ParseInt: parsing "1001z": value out of range
+ParseUint	8	8	306f31	0	syntax	strconv.ParseUint: parsing "0o1": invalid syntax
+ParseInt	8	8	306f31	0	syntax	strconv.ParseInt: parsing "0o1": invalid syntax
+ParseUint	64	36	5a7a	1295	ok	-
+ParseInt	64	36	5a7a	1295	ok	-
+ParseUint	8	36	30786666	255	range	strconv.ParseUint: parsing "0xff": value out of range
+ParseInt	8	36	30786666	127	range	strconv.ParseInt: parsing "0xff": value out of range
+ParseUint	64	0	3078464646465f464646465f464646465f46464646	18446744073709551615	ok	-
+ParseInt	64	0	3078464646465f464646465f464646465f46464646	9223372036854775807	range	strconv.ParseInt: parsing "0xFFFF_FFFF_FFFF_FFFF": value out of range
+ParseUint	64	0	2d3078383030305f303030305f303030305f30303030	0	syntax	strconv.ParseUint: parsing "-0x8000_0000_0000_0000": invalid syntax
+ParseInt	64	0	2d3078383030305f303030305f303030305f30303030	-9223372036854775808	ok	-
+Atoi	64	10		0	syntax	strconv.Atoi: parsing "": invalid syntax
+Atoi	32	10		0	syntax	strconv.Atoi: parsing "": invalid syntax
+Atoi	64	10	2b	0	syntax	strconv.Atoi: parsing "+": invalid syntax
+Atoi	32	10	2b	0	syntax	strconv.Atoi: parsing "+": invalid syntax
+Atoi	64	10	2d	0	syntax	strconv.Atoi: parsing "-": invalid syntax
+Atoi	32	10	2d	0	syntax	strconv.Atoi: parsing "-": invalid syntax
+Atoi	64	10	30	0	ok	-
+Atoi	32	10	30	0	ok	-
+Atoi	64	10	2b313233	123	ok	-
+Atoi	32	10	2b313233	123	ok	-
+Atoi	64	10	2d30313233	-123	ok	-
+Atoi	32	10	2d30313233	-123	ok	-
+Atoi	64	10	313233343536373839	123456789	ok	-
+Atoi	32	10	313233343536373839	123456789	ok	-
+Atoi	64	10	31323334353637383930	1234567890	ok	-
+Atoi	32	10	31323334353637383930	1234567890	ok	-
+Atoi	64	10	32313437343833363437	2147483647	ok	-
+Atoi	32	10	32313437343833363437	2147483647	ok	-
+Atoi	64	10	32313437343833363438	2147483648	ok	-
+Atoi	32	10	32313437343833363438	2147483647	range	strconv.Atoi: parsing "2147483648": value out of range
+Atoi	64	10	3231343734383336343878	0	syntax	strconv.Atoi: parsing "2147483648x": invalid syntax
+Atoi	32	10	3231343734383336343878	0	syntax	strconv.Atoi: parsing "2147483648x": invalid syntax
+Atoi	64	10	2d32313437343833363438	-2147483648	ok	-
+Atoi	32	10	2d32313437343833363438	-2147483648	ok	-
+Atoi	64	10	2d32313437343833363439	-2147483649	ok	-
+Atoi	32	10	2d32313437343833363439	-2147483648	range	strconv.Atoi: parsing "-2147483649": value out of range
+Atoi	64	10	3432393439363732393578	0	syntax	strconv.Atoi: parsing "4294967295x": invalid syntax
+Atoi	32	10	3432393439363732393578	0	syntax	strconv.Atoi: parsing "4294967295x": invalid syntax
+Atoi	64	10	3432393439363732393678	0	syntax	strconv.Atoi: parsing "4294967296x": invalid syntax
+Atoi	32	10	3432393439363732393678	2147483647	range	strconv.Atoi: parsing "4294967296x": value out of range
+Atoi	64	10	39323233333732303336383534373735383038	9223372036854775807	range	strconv.Atoi: parsing "9223372036854775808": value out of range
+Atoi	32	10	39323233333732303336383534373735383038	2147483647	range	strconv.Atoi: parsing "9223372036854775808": value out of range
+Atoi	64	10	313834343637343430373337303935353136313678	9223372036854775807	range	strconv.Atoi: parsing "18446744073709551616x": value out of range
+Atoi	32	10	313834343637343430373337303935353136313678	2147483647	range	strconv.Atoi: parsing "18446744073709551616x": value out of range
+Atoi	64	10	3030ff	0	syntax	strconv.Atoi: parsing "00\xff": invalid syntax
+Atoi	32	10	3030ff	0	syntax	strconv.Atoi: parsing "00\xff": invalid syntax
+Atoi	64	10	090a0d	0	syntax	strconv.Atoi: parsing "\t\n\r": invalid syntax
+Atoi	32	10	090a0d	0	syntax	strconv.Atoi: parsing "\t\n\r": invalid syntax

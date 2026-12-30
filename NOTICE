@@ -26,3 +26,6 @@ See crates/binary/NOTICE for attribution.
 
 The hex decoder adapts iqlusioninc/cosmos-sdk-rs.
 See crates/hex/NOTICE for attribution.
+
+The fixed-width integer parser follows Go's strconv package.
+See crates/strconv/NOTICE and crates/strconv/LICENSE-GO for attribution.

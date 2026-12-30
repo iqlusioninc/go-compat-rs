@@ -45,6 +45,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "go-compat-strconv"
+version = "0.1.0"
+dependencies = [
+ "go-compat-strings",
+]
+
+[[package]]
 name = "go-compat-strings"
 version = "0.1.0"
 

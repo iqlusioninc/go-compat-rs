@@ -1,0 +1,6 @@
+Integer scanning and signed range handling adapt the Go Authors'
+Go 1.26.10 standard library src/internal/strconv/atoi.go and
+src/strconv/number.go. See LICENSE-GO for the Go license.
+
+The conformance program records Go standard-library behavior. No Go
+implementation or Go runtime is linked into the Rust crate.
