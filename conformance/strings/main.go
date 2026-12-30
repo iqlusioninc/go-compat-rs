@@ -16,6 +16,8 @@ func main() {
 	tables := flag.Bool("tables", false, "generate Rust Unicode fold and print tables")
 	upperTable := flag.Bool("upper-table", false, "generate Rust Unicode simple uppercase table")
 	upperRunes := flag.Bool("upper-runes", false, "generate exhaustive Go simple uppercase rune mappings")
+	trimSpace := flag.Bool("trimspace", false, "record Go strings.TrimSpace on raw bytes")
+	spaceRunes := flag.Bool("space-runes", false, "record every Unicode scalar trimmed by strings.TrimSpace")
 	flag.Parse()
 	if runtime.Version() != "go1.26.10" || unicode.Version != "15.0.0" {
 		panic(fmt.Sprintf("unexpected Go/Unicode version: %s/%s", runtime.Version(), unicode.Version))
@@ -28,11 +30,42 @@ func main() {
 		writeUpperRunes()
 		return
 	}
+	if *spaceRunes {
+		for r := rune(0); r <= unicode.MaxRune; r++ {
+			if utf8.ValidRune(r) && strings.TrimSpace(string(r)) == "" {
+				fmt.Printf("%04X\n", r)
+			}
+		}
+		return
+	}
+	if *trimSpace {
+		writeTrimSpaceCases()
+		return
+	}
 	if *tables {
 		writeTables()
 		return
 	}
 	writeCases()
+}
+
+func writeTrimSpaceCases() {
+	spaces := "\t\n\v\f\r \u0085\u00a0\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a\u2028\u2029\u202f\u205f\u3000"
+	nonSpaces := "\u001c\u180e\u200b\u200d\u2060\ufeff"
+	cases := []string{
+		"", "plain", " \tplain\r\n", spaces + "middle" + spaces,
+		nonSpaces, "\xff", " \xff\u00a0", "\u2000\xff\u3000",
+		"\xf0\x9f", "\xe2\x80", "\xc0\xaf \xed\xa0\x80", "\x80 \xfe",
+		"\u2028x\u2029", "\x00 \x00", "\xef\xbb\xbf\xff\u00a0",
+		"\u00a0\xff\xe2\x82\xac\xe2\x82",
+	}
+	for b := 0; b <= 0xff; b++ {
+		cases = append(cases, " \t"+string([]byte{byte(b)})+"\u00a0 ")
+	}
+	for _, s := range cases {
+		trimmed := strings.TrimSpace(s)
+		fmt.Printf("%x\t%x\t%d\n", s, trimmed, len(trimmed))
+	}
 }
 
 func writeTables() {
