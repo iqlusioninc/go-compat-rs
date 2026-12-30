@@ -36,6 +36,13 @@ per invalid byte. To find a single document in a stream, `decode::first_value`
 returns its span. The [JSON comparison guide](conformance/json/README.md)
 covers field matching, byte slices, syntax errors and number formatting.
 
+Enable the optional `structs` feature to project JSON into a fixed schema.
+`structure::read` applies Go's field matching, pointer and slice updates,
+quoted numbers, and error ordering. A `Type::TextMethod` callback can
+interpret a field whose Go unmarshaler first reads a fresh string.
+The [struct comparison](conformance/json/structs) shows the supported
+methods and how to regenerate both sets of examples.
+
 ## Parse integer literals
 
 Choose `Base::Auto` to accept Go literal prefixes and separators or

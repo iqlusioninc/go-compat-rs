@@ -1,0 +1,5 @@
+The fixed-schema decoder and its ordinary struct fixtures adapt
+iqlusioninc/cosmos-sdk-rs, Copyright 2026 iqlusion, licensed under
+Apache-2.0 OR MIT. See crates/json/src/structure.rs at
+01d46b35f7ff181143ca178d3f140c7bfa5f50d2. The SDK source credits the
+iqlusioninc/gaia-rs contract decoder.
