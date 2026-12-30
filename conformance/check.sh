@@ -12,6 +12,8 @@ go run conformance/gc/main.go | cmp - crates/gc/tests/fixtures/amd64.tsv
 go run conformance/hex/main.go | cmp - crates/hex/tests/fixtures/decode.tsv
 go run conformance/strings/main.go | cmp - crates/strings/tests/fixtures/go.tsv
 go run conformance/strings/main.go --tables | cmp - crates/strings/src/fold.rs
+go run conformance/strings/main.go --upper-table | cmp - crates/strings/src/upper.rs
+go run conformance/strings/main.go --upper-runes | cmp - crates/strings/tests/fixtures/upper-runes.tsv
 bash conformance/time/check.sh
 go run conformance/json/main.go | cmp - crates/json/tests/fixtures/go.tsv
 for topic in bytes fields float normalize scan; do

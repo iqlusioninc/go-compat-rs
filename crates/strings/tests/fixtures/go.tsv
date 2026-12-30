@@ -26,6 +26,17 @@ bytes	f4908080	false	false	225c7866345c7839305c7838305c78383022	efbfbdefbfbdefbf
 bytes	f48fbe	false	false	225c7866345c7838665c78626522	efbfbdefbfbdefbfbd	5c75666666645c75666666645c7566666664	-,-,-	3
 bytes	f48fbfbfff	false	false	225c5530303130666666665c78666622	f48fbfbfefbfbd	f48fbfbf5c7566666664	10ffff,-	5
 bytes	efbfbf	true	false	225c756666666622	efbfbf	efbfbf	ffff	3
+upper	00	00
+upper	476f20776f726473	474f20574f524453
+upper	c39f2053747261c39f65	c39f2053545241c39f45
+upper	efac8020efac8120efac82	efac8020efac8120efac82
+upper	c5bf20c4b120c2b520cebc	53204920ce9c20ce9c
+upper	cea3cf83cf82	cea3cea3cea3
+upper	c784c785c786	c784c784c784
+upper	e1be80e1be88	e1be88e1be88
+upper	c3bf	c5b8
+upper	61e28262	41efbfbdefbfbd42
+upper	f48fbe80	f48fbe80
 equal			true
 equal	6173636969	4153434949	true
 equal	6162	4143	false

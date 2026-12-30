@@ -29,6 +29,65 @@ extern crate alloc;
 use alloc::{borrow::Cow, string::String, vec::Vec};
 
 mod fold;
+mod upper;
+
+/// Go `unicode.ToUpper` with the Unicode 15 simple mapping.
+///
+/// A rune maps to one rune. For example, sharp S stays unchanged.
+/// Invalid code points are returned unchanged.
+#[must_use]
+pub fn simple_upper(r: u32) -> u32 {
+    if let Ok(ascii @ 0..=127) = u8::try_from(r) {
+        return u32::from(ascii.to_ascii_uppercase());
+    }
+    let i = upper::SIMPLE_UPPER.partition_point(|&(_, end, _, _)| end < r);
+    if let Some(&(start, _, step, delta)) = upper::SIMPLE_UPPER.get(i)
+        && r >= start
+        && (r - start).is_multiple_of(step)
+    {
+        return r.wrapping_add_signed(delta);
+    }
+    r
+}
+
+/// Go `strings.ToUpper` on raw Go string bytes.
+///
+/// Each invalid UTF-8 byte produces one U+FFFD replacement character.
+/// The result is ordinary UTF-8, including any reserved carrier scalars.
+///
+/// ```
+/// use go_compat_strings::uppercase_bytes;
+///
+/// assert_eq!(uppercase_bytes("Straße".as_bytes()), "STRAßE");
+/// assert_eq!(uppercase_bytes(b"a\xe2\x82b"), "A��B");
+/// ```
+#[must_use]
+pub fn uppercase_bytes(bytes: &[u8]) -> String {
+    let mut output = String::with_capacity(bytes.len());
+    for chunk in bytes.utf8_chunks() {
+        output.extend(
+            chunk
+                .valid()
+                .chars()
+                .map(|c| char::from_u32(simple_upper(u32::from(c))).unwrap_or(c)),
+        );
+        output.extend(chunk.invalid().iter().map(|_| char::REPLACEMENT_CHARACTER));
+    }
+    output
+}
+
+/// Go `strings.ToUpper` acting on the lossless Go string carrier.
+///
+/// Both input and output use the representation from [`from_go_bytes`].
+/// For raw bytes and a normal UTF-8 result, use [`uppercase_bytes`].
+#[must_use]
+pub fn to_uppercase(s: &str) -> Cow<'_, str> {
+    if s.is_ascii() && !s.as_bytes().iter().any(u8::is_ascii_lowercase) {
+        return Cow::Borrowed(s);
+    }
+    let output = uppercase_bytes(&to_go_bytes(s));
+    Cow::Owned(from_go_vec(output.into_bytes()))
+}
 
 /// First char of the reserved set R. Byte `b` (`0x80..=0xFF`) is
 /// `char::from_u32(R_BASE + b)`.
