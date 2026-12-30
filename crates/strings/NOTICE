@@ -1,0 +1,12 @@
+go-compat-strings
+
+The Rust string carrier and original unit tests adapt the gostr crate from
+celestiaorg/celestia-rs (Copyright 2026 Rootul Patel), as found at commit
+db27606450c5296d6e371f10b4ea9e0137d20345 under
+crates/tier-0-primitives/gostr. The source is Apache-2.0 OR MIT.
+
+The generated tables record unicode.SimpleFold and strconv.IsPrint from
+Go 1.26.10 with Unicode 15.0.0. See LICENSE-GO for the Go Authors' BSD
+license and LICENSE-UNICODE for the Unicode data notice. The conformance
+program reads the Go standard library. The Rust crate has no Go runtime
+dependency.

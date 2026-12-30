@@ -1,0 +1,71 @@
+bytes		true	true	2222				0
+bytes	476f20776f726473	true	false	22476f20776f72647322	476f20776f726473	476f20776f726473	47,6f,20,77,6f,72,64,73	8
+bytes	c3a9e282acf09f9880	true	false	22c3a9e282acf09f988022	c3a9e282acf09f9880	c3a9e282acf09f9880	e9,20ac,1f600	9
+bytes	0007080c0a0d090b7f225c	true	false	225c7830305c615c625c665c6e5c725c745c765c7837665c225c5c22	0007080c0a0d090b7f225c	0007080c0a0d090b7f225c	0,7,8,c,a,d,9,b,7f,22,5c	11
+bytes	090d20c285c2a0e19a80e28083e280a8e280a9e280afe2819fe38080	true	true	225c745c72205c75303038355c75303061305c75313638305c75323030335c75323032385c75323032395c75323032665c75323035665c753330303022	090d20c285c2a0e19a80e28083e280a8e280a9e280afe2819fe38080	090d20c285c2a0e19a80e28083e280a8e280a9e280afe2819fe38080	9,d,20,85,a0,1680,2003,2028,2029,202f,205f,3000	28
+bytes	1c	true	false	225c78316322	1c	1c	1c	1
+bytes	e1a08e	true	false	225c753138306522	e1a08e	e1a08e	180e	3
+bytes	e2808b	true	false	225c753230306222	e2808b	e2808b	200b	3
+bytes	e2808d	true	false	225c753230306422	e2808d	e2808d	200d	3
+bytes	efbbbf	true	false	225c756665666622	efbbbf	efbbbf	feff	3
+bytes	20ff20	false	false	22205c7866662022	20efbfbd20	205c756666666420	20,-,20	3
+bytes	200020	true	false	22205c7830302022	200020	200020	20,0,20	3
+bytes	f48fbdbf	true	false	225c55303031306666376622	f48fbdbf	f48fbdbf	10ff7f	4
+bytes	f48fbe80	true	false	225c55303031306666383022	f48fbe80	f48fbe80	10ff80	4
+bytes	f48fbfbf	true	false	225c55303031306666666622	f48fbfbf	f48fbfbf	10ffff	4
+bytes	efbbbfe280a8e280a9	true	false	225c75666566665c75323032385c753230323922	efbbbfe280a8e280a9	efbbbfe280a8e280a9	feff,2028,2029	9
+bytes	ff	false	false	225c78666622	efbfbd	5c7566666664	-	1
+bytes	fe80bf	false	false	225c7866655c7838305c78626622	efbfbdefbfbdefbfbd	5c75666666645c75666666645c7566666664	-,-,-	3
+bytes	61e28262	false	false	22615c7865325c7838326222	61efbfbdefbfbd62	615c75666666645c756666666462	61,-,-,62	4
+bytes	636166c3	false	false	226361665c78633322	636166efbfbd	6361665c7566666664	63,61,66,-	4
+bytes	efbfbdff	false	false	22efbfbd5c78666622	efbfbdefbfbd	efbfbd5c7566666664	fffd,-	4
+bytes	c0af	false	false	225c7863305c78616622	efbfbdefbfbd	5c75666666645c7566666664	-,-	2
+bytes	eda080	false	false	225c7865645c7861305c78383022	efbfbdefbfbdefbfbd	5c75666666645c75666666645c7566666664	-,-,-	3
+bytes	f08f8080	false	false	225c7866305c7838665c7838305c78383022	efbfbdefbfbdefbfbdefbfbd	5c75666666645c75666666645c75666666645c7566666664	-,-,-,-	4
+bytes	f4908080	false	false	225c7866345c7839305c7838305c78383022	efbfbdefbfbdefbfbdefbfbd	5c75666666645c75666666645c75666666645c7566666664	-,-,-,-	4
+bytes	f48fbe	false	false	225c7866345c7838665c78626522	efbfbdefbfbdefbfbd	5c75666666645c75666666645c7566666664	-,-,-	3
+bytes	f48fbfbfff	false	false	225c5530303130666666665c78666622	f48fbfbfefbfbd	f48fbfbf5c7566666664	10ffff,-	5
+bytes	efbfbf	true	false	225c756666666622	efbfbf	efbfbf	ffff	3
+equal			true
+equal	6173636969	4153434949	true
+equal	6162	4143	false
+equal	61	4141	false
+equal	6b	e284aa	true
+equal	4b	e284aa	true
+equal	73	c5bf	true
+equal	cea3	cf82	true
+equal	cf83	cea3	true
+equal	c39f	e1ba9e	true
+equal	c39f	5353	false
+equal	c2b5	ce9c	true
+equal	69	c4b0	false
+equal	c4b1	49	false
+equal	c3a9	65cc81	false
+equal	ff	fe	true
+equal	ff	efbfbd	true
+equal	61e28262	41efbfbdefbfbd42	true
+equal	c3	c3a9	false
+equal	f48fbe80	f48fbe80	true
+equal	f48fbfbf	ffffffff	false
+rune	61	41	true
+rune	41	61	true
+rune	73	17f	true
+rune	17f	53	true
+rune	6b	212a	true
+rune	212a	4b	true
+rune	3a3	3c2	true
+rune	3c2	3c3	true
+rune	3c3	3a3	true
+rune	df	1e9e	true
+rune	1e9e	df	true
+rune	130	130	true
+rune	131	131	true
+rune	0	0	false
+rune	7f	7f	false
+rune	a0	a0	false
+rune	ad	ad	false
+rune	200b	200b	false
+rune	fffd	fffd	true
+rune	10ff80	10ff80	false
+rune	10ffff	10ffff	false
+rune	110000	110000	false

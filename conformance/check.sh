@@ -7,6 +7,8 @@ export GOTOOLCHAIN=go1.26.10
 test "$(go env GOARCH)" = amd64
 test "$(go env GOVERSION)" = "$GOTOOLCHAIN"
 go run conformance/gc/main.go | cmp - crates/gc/tests/fixtures/amd64.tsv
+go run conformance/strings/main.go | cmp - crates/strings/tests/fixtures/go.tsv
+go run conformance/strings/main.go --tables | cmp - crates/strings/src/fold.rs
 go run conformance/json/main.go | cmp - crates/json/tests/fixtures/go.tsv
 for topic in bytes fields float normalize scan; do
     go run "conformance/json/$topic/main.go" | cmp - "crates/json/tests/fixtures/$topic.tsv"
