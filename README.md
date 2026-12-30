@@ -31,7 +31,7 @@ that shared types come from a single copy of each crate.
 
 ```toml
 [dependencies]
-go-compat-json = { git = "https://github.com/iqlusioninc/go-compat-rs", rev = "3a1bbce2039d7e533b3f7726a535d2910fe28ad1" }
+go-compat-json = { git = "https://github.com/iqlusioninc/go-compat-rs", rev = "34163a8b5556fcdb0279010d4ee4e9bfdc70c526" }
 ```
 
 Save the following as `src/main.rs` and run `cargo run`. Building a
@@ -52,16 +52,20 @@ This standalone example combines three crates. Add them under
 `[dependencies]` in a Rust 2024 project and run the example as `src/main.rs`.
 
 ```toml
-go-compat-strconv = { git = "https://github.com/iqlusioninc/go-compat-rs", rev = "3a1bbce2039d7e533b3f7726a535d2910fe28ad1" }
-go-compat-time = { git = "https://github.com/iqlusioninc/go-compat-rs", rev = "3a1bbce2039d7e533b3f7726a535d2910fe28ad1" }
-go-compat-url = { git = "https://github.com/iqlusioninc/go-compat-rs", rev = "3a1bbce2039d7e533b3f7726a535d2910fe28ad1" }
+go-compat-strconv = { git = "https://github.com/iqlusioninc/go-compat-rs", rev = "34163a8b5556fcdb0279010d4ee4e9bfdc70c526" }
+go-compat-time = { git = "https://github.com/iqlusioninc/go-compat-rs", rev = "34163a8b5556fcdb0279010d4ee4e9bfdc70c526" }
+go-compat-url = { git = "https://github.com/iqlusioninc/go-compat-rs", rev = "34163a8b5556fcdb0279010d4ee4e9bfdc70c526" }
 ```
 
 ```rust
 fn main() -> Result<(), String> {
-    use go_compat_strconv::parse_uint;
+    use go_compat_strconv::{parse_bool, parse_uint};
     use go_compat_time::parse_rfc3339_nano;
     use go_compat_url::query_unescape;
+
+    let enabled = query_unescape(b"%54").map_err(|e| e.to_string())?;
+    assert_eq!(parse_bool(&enabled), Ok(true));
+    assert!(parse_bool(b"tRuE").is_err());
 
     let count = query_unescape(b"0x_2a").map_err(|e| e.to_string())?;
     assert_eq!(parse_uint(&count, 0, 64), Ok(42));
@@ -77,6 +81,9 @@ fn main() -> Result<(), String> {
     Ok(())
 }
 ```
+
+The first value decodes to `T`, one of the twelve boolean spellings
+accepted by Go. A mixed-case value such as `tRuE` fails.
 
 Use the base specified by the protocol. Here base zero accepts a Go
 hex literal with an underscore. A decimal field should use base ten.
