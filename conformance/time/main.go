@@ -72,4 +72,17 @@ func main() {
 			fmt.Printf("S\t%d\t%s\n", int64(negative), hex.EncodeToString([]byte(negative.String())))
 		}
 	}
+
+	// ParseError.Error exposes time's own byte quoting. Exercise both
+	// single bytes and complete UTF-8, including a literal replacement rune.
+	emitError := func(value string) {
+		err := &time.ParseError{Value: value, Message: ": day out of range"}
+		fmt.Printf("Q\t%x\t%x\n", value, err.Error())
+	}
+	for i := 0; i < 256; i++ {
+		emitError(string([]byte{byte(i)}))
+	}
+	for _, value := range []string{"", "年", "é", "�", "🎉", "bad\x80\xff", "<>&", "ab\\\"c"} {
+		emitError(value)
+	}
 }

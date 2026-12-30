@@ -8,6 +8,7 @@ const GO_VECTORS: &str = include_str!("fixtures/go.tsv");
 
 #[test]
 fn go_stdlib_duration_vectors_match() -> Result<(), Box<dyn Error>> {
+    let mut quote_count = 0;
     let mut parse_count = 0;
     let mut string_count = 0;
     for (line_number, line) in GO_VECTORS.lines().enumerate() {
@@ -61,11 +62,21 @@ fn go_stdlib_duration_vectors_match() -> Result<(), Box<dyn Error>> {
                 "line {} duration {input}",
                 line_number + 1
             );
+        } else if let ["Q", input, error] = fields.as_slice() {
+            quote_count += 1;
+            let value = go_compat_time::quote_parse_input(&decode_hex(input)?);
+            assert_eq!(
+                format!("parsing time {value}: day out of range").as_bytes(),
+                decode_hex(error)?,
+                "line {}",
+                line_number + 1
+            );
         } else {
             return Err(format!("line {} has malformed fixture row", line_number + 1).into());
         }
     }
     assert_eq!(parse_count, 80);
+    assert_eq!(quote_count, 264);
     assert_eq!(string_count, 20, "Go Duration.String vector count changed");
     Ok(())
 }
