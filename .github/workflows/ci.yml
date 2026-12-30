@@ -25,7 +25,9 @@ jobs:
       - run: test -z "$(gofmt -l conformance)"
       - run: bash conformance/check.sh
       - run: cargo clippy --locked --workspace --all-features --all-targets -- -D warnings
+      - run: cargo test --locked -p go-compat-json --no-default-features
       - run: cargo test --locked --workspace --all-features
       - run: cargo doc --locked --workspace --all-features --no-deps
-      - run: rustup toolchain install 1.88.0 --profile minimal
+      - run: rustup toolchain install 1.88.0 --profile minimal --target thumbv7em-none-eabi
+      - run: cargo +1.88.0 check --locked --workspace --lib --all-features --target thumbv7em-none-eabi
       - run: cargo +1.88.0 test --locked --workspace --all-features
