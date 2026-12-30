@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Compare without overwriting any checked-in references.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+export GOWORK=off GOEXPERIMENT=nojsonv2 GOAMD64=v1 GOMAXPROCS=2
+export GOTOOLCHAIN=go1.26.10
+test "$(go env GOARCH)" = amd64
+test "$(go env GOVERSION)" = "$GOTOOLCHAIN"
+go run conformance/gc/main.go | cmp - crates/gc/tests/fixtures/amd64.tsv
+go run conformance/json/main.go | cmp - crates/json/tests/fixtures/go.tsv
+for topic in bytes fields float normalize scan; do
+    go run "conformance/json/$topic/main.go" | cmp - "crates/json/tests/fixtures/$topic.tsv"
+done

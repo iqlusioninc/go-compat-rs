@@ -1,0 +1,41 @@
+	err:unexpected end of JSON input	err:EOF	-
+090a20	err:unexpected end of JSON input	err:EOF	-
+20747275650d0a2066616c7365	err:invalid character 'f' after top-level value	ok:74727565	-
+205b5d205b5d	err:invalid character '[' after top-level value	ok:5b5d	-
+302031	err:invalid character '1' after top-level value	ok:30	-
+6e756c6c21	err:invalid character '!' after top-level value	ok:6e756c6c	-
+3031	err:invalid character '1' after top-level value	ok:30	-
+312d32	err:invalid character '-' after top-level value	ok:31	-
+2020372e323565322d332e35	err:invalid character '-' after top-level value	ok:372e32356532	-
+202d302e302d30	err:invalid character '-' after top-level value	ok:2d302e30	-
+7472756566616c7365	err:invalid character 'f' after top-level value	ok:74727565	-
+20202d302009	ok:2d30	ok:2d30	-
+207472	err:invalid character ' ' in literal true (expecting 'u')	err:unexpected EOF	-
+6e7578	err:invalid character 'x' in literal null (expecting 'l')	err:invalid character 'x' in literal null (expecting 'l')	-
+3165	err:invalid character ' ' in exponent of numeric literal	err:unexpected EOF	-
+31652b	err:invalid character ' ' in exponent of numeric literal	err:unexpected EOF	-
+2d302e	err:invalid character ' ' after decimal point in numeric literal	err:unexpected EOF	-
+316533303030	ok:316533303030	ok:316533303030	-
+5b	err:unexpected end of JSON input	err:unexpected EOF	-
+5b205d20	ok:5b205d	ok:5b205d	-
+5b312c	err:unexpected end of JSON input	err:unexpected EOF	-
+5b312c5d	err:invalid character ']' looking for beginning of value	err:invalid character ']' looking for beginning of value	-
+5b747275652c66616c73652c2d302e31652b322c6e756c6c5d	ok:5b747275652c66616c73652c2d302e31652b322c6e756c6c5d	ok:5b747275652c66616c73652c2d302e31652b322c6e756c6c5d	-
+20207b2261223a312c2261223a327d0a	ok:7b2261223a312c2261223a327d	ok:7b2261223a312c2261223a327d	-
+7b	err:unexpected end of JSON input	err:unexpected EOF	-
+7b22223a	err:unexpected end of JSON input	err:unexpected EOF	-
+7b22223a7d	err:invalid character '}' looking for beginning of value	err:invalid character '}' looking for beginning of value	-
+7b617d	err:invalid character 'a' looking for beginning of object key string	err:invalid character 'a' looking for beginning of object key string	-
+2222	ok:2222	ok:2222	+
+225c75303034315c2f5c725c6e5c745c625c665c225c5c22	ok:225c75303034315c2f5c725c6e5c745c625c665c225c5c22	ok:225c75303034315c2f5c725c6e5c745c625c665c225c5c22	+412f0d0a09080c225c
+225c75443833445c754445303022	ok:225c75443833445c754445303022	ok:225c75443833445c754445303022	+f09f9880
+225c75643833645c753030343122	ok:225c75643833645c753030343122	ok:225c75643833645c753030343122	+efbfbd41
+225c75646530305c756438336422	ok:225c75646530305c756438336422	ok:225c75646530305c756438336422	+efbfbdefbfbd
+227880ffc0af22	ok:227880ffc0af22	ok:227880ffc0af22	+78efbfbdefbfbdefbfbdefbfbd
+225c757122	err:invalid character 'q' in \u hexadecimal character escape	err:invalid character 'q' in \u hexadecimal character escape	-
+225c75313233	err:invalid character ' ' in \u hexadecimal character escape	err:unexpected EOF	-
+225c6122	err:invalid character 'a' in string escape code	err:invalid character 'a' in string escape code	-
+22780a22	err:invalid character '\n' in string literal	err:invalid character '\n' in string literal	-
+205b207b227a223a09205b747275655d207d2c207b7d205d20	ok:5b207b227a223a09205b747275655d207d2c207b7d205d	ok:5b207b227a223a09205b747275655d207d2c207b7d205d	-
+207b20226122203a2022785c227922207d20747261696c696e67	err:invalid character 't' after top-level value	ok:7b20226122203a2022785c227922207d	-
+22c3a9e4b8adf09f988022	ok:22c3a9e4b8adf09f988022	ok:22c3a9e4b8adf09f988022	+c3a9e4b8adf09f9880
