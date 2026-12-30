@@ -64,6 +64,13 @@ name = "go-compat-time"
 version = "0.1.0"
 
 [[package]]
+name = "go-compat-url"
+version = "0.1.0"
+dependencies = [
+ "go-compat-strings",
+]
+
+[[package]]
 name = "hex"
 version = "0.4.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"

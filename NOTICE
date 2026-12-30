@@ -15,7 +15,7 @@ crates/strings/NOTICE for sources and additional data licenses.
 The integer scanner adapts code from iqlusioninc/cosmos-sdk-rs and
 celestiaorg/celestia-rs under Apache-2.0 OR MIT. See crates/big/NOTICE.
 
-The duration parser and formatter use Go standard library behavior.
+The duration and UTC parsers and formatters use Go standard library behavior.
 See crates/time/NOTICE and crates/time/LICENSE-GO for attribution.
 
 The typed JSON decoder adapts work from iqlusioninc/gaia-rs and
@@ -32,3 +32,6 @@ See crates/strconv/NOTICE and crates/strconv/LICENSE-GO for attribution.
 
 The host and port parser follows Go's net package.
 See crates/net/NOTICE and crates/net/LICENSE-GO for attribution.
+
+The URL component codec follows Go's net/url package.
+See crates/url/NOTICE and crates/url/LICENSE-GO for attribution.
