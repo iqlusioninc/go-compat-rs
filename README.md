@@ -31,7 +31,7 @@ that shared types come from a single copy of each crate.
 
 ```toml
 [dependencies]
-go-compat-json = { git = "https://github.com/iqlusioninc/go-compat-rs", rev = "90e308f1b7f397a04e373e7c48aa103ae0150e6f" }
+go-compat-json = { git = "https://github.com/iqlusioninc/go-compat-rs", rev = "3a1bbce2039d7e533b3f7726a535d2910fe28ad1" }
 ```
 
 Save the following as `src/main.rs` and run `cargo run`. Building a
@@ -52,9 +52,9 @@ This standalone example combines three crates. Add them under
 `[dependencies]` in a Rust 2024 project and run the example as `src/main.rs`.
 
 ```toml
-go-compat-strconv = { git = "https://github.com/iqlusioninc/go-compat-rs", rev = "90e308f1b7f397a04e373e7c48aa103ae0150e6f" }
-go-compat-time = { git = "https://github.com/iqlusioninc/go-compat-rs", rev = "90e308f1b7f397a04e373e7c48aa103ae0150e6f" }
-go-compat-url = { git = "https://github.com/iqlusioninc/go-compat-rs", rev = "90e308f1b7f397a04e373e7c48aa103ae0150e6f" }
+go-compat-strconv = { git = "https://github.com/iqlusioninc/go-compat-rs", rev = "3a1bbce2039d7e533b3f7726a535d2910fe28ad1" }
+go-compat-time = { git = "https://github.com/iqlusioninc/go-compat-rs", rev = "3a1bbce2039d7e533b3f7726a535d2910fe28ad1" }
+go-compat-url = { git = "https://github.com/iqlusioninc/go-compat-rs", rev = "3a1bbce2039d7e533b3f7726a535d2910fe28ad1" }
 ```
 
 ```rust
@@ -103,12 +103,22 @@ methods and how to regenerate both sets of examples.
 
 ## Decode base64
 
-Choose the alphabet and padding required by the protocol. For Go JSON
-byte strings use `go_compat_base64::STD`. A URL field may instead call
-for `URL`, `RAW_URL` or `RAW_STD`. Calling `strict()` rejects nonzero
-unused bits. Even in strict mode, carriage returns and newlines are
-ignored and still count toward error offsets. The [reference cases](conformance/base64)
-cover all eight combinations and the bytes returned on failure.
+Select the alphabet and padding that the protocol requires. Go JSON
+byte strings use `go_compat_base64::STD`. All four examples below decode
+to the bytes `fb ff`.
+
+| Go encoding | Rust decoder in `go_compat_base64` | Alphabet | Padding | Input |
+| --- | --- | --- | --- | --- |
+| `StdEncoding` | `STD` | Standard | Yes | `+/8=` |
+| `RawStdEncoding` | `RAW_STD` | Standard | No | `+/8` |
+| `URLEncoding` | `URL` | URL-safe | Yes | `-_8=` |
+| `RawURLEncoding` | `RAW_URL` | URL-safe | No | `-_8` |
+
+Call `strict()` on any decoder to reject nonzero unused bits. All modes
+ignore CR and LF and count them toward error offsets. Use `validate` to
+check input without allocation. On failure, `decode` returns both the
+offset and the decoded prefix. The [Go examples](conformance/base64)
+cover all eight combinations.
 
 ## Handle malformed hex
 
@@ -184,6 +194,11 @@ and emits UTC. `parse_fixed_nanos` and `format_fixed_nanos` handle a
 zone-free UTC layout with exactly nine decimal places. The
 [time comparisons](conformance/time) cover parsing, UTC display, calendar
 boundaries and durations.
+
+For parser diagnostics, `go_compat_time::quote_parse_input` reproduces
+the byte quoting used by `time.ParseError`. For example, it writes
+`é` as `"\xc3\xa9"`. The ordinary `go_compat_strings::quote_bytes`
+function follows `strconv.Quote` and writes `"é"`.
 
 ## Choose the compiler target explicitly
 
