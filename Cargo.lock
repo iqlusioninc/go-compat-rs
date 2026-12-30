@@ -22,6 +22,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "go-compat-binary"
+version = "0.1.0"
+
+[[package]]
 name = "go-compat-gc"
 version = "0.1.0"
 
