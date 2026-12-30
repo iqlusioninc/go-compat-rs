@@ -14,9 +14,9 @@ in [conformance](conformance) record reference results for the Rust tests.
 | [`go-compat-binary`](crates/binary) | Reading and writing 64-bit varints with Go's byte counts and overflow handling | Go 1.26.10 `encoding/binary` |
 | [`go-compat-hex`](crates/hex) | Validating hex bytes or decoding with a partial result and Go's first error | Go 1.26.10 `encoding/hex` |
 | [`go-compat-net`](crates/net) | Splitting a host and port into borrowed text or raw bytes with Go diagnostics | Go 1.26.10 `net.SplitHostPort` |
-| [`go-compat-time`](crates/time) | Parsing signed durations from text or raw bytes and formatting nanoseconds | Go 1.26.10 `time.ParseDuration` and `time.Duration.String` |
+| [`go-compat-time`](crates/time) | Parsing signed durations and RFC 3339 timestamps and formatting UTC instants | Go 1.26.10 `time.ParseDuration`, `time.Parse`, `time.Time.Format` and `String` |
 
-All crates support `no_std`. JSON, strings, durations, hex decoding, arbitrary
+All crates support `no_std`. JSON, strings, time formatting, hex decoding, arbitrary
 precision integers and formatting `strconv` errors need `alloc`. The compiler, binary, net and hex crates have no
 dependencies. The workspace targets Rust 1.88 or newer and is available
 as a Git dependency.
@@ -118,6 +118,16 @@ Go-style string literals, `quote_bytes` accepts a byte slice directly.
 `uppercase_bytes` applies simple uppercase directly to raw bytes.
 The string crate regenerates its fold, uppercase and print tables from
 Go in CI.
+
+## Work with Go timestamps
+
+`go_compat_time::parse_rfc3339_nano` returns Unix seconds and nanoseconds.
+It accepts the extra forms Go's layout parser recognizes, such as one-digit
+hours and decimal commas. `format_rfc3339_nano` normalizes the fraction
+and emits UTC. `parse_fixed_nanos` and `format_fixed_nanos` handle a
+zone-free UTC layout with exactly nine decimal places. The
+[time comparisons](conformance/time) cover parsing, UTC display, calendar
+boundaries and durations.
 
 ## Choose the compiler target explicitly
 

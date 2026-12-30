@@ -1,6 +1,6 @@
 [package]
 name = "go-compat-time"
-description = "Go-compatible duration parsing and formatting."
+description = "Go-compatible parsing and formatting for durations and UTC timestamps."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
