@@ -19,6 +19,29 @@ integer parsing need `alloc`. The compiler, binary and hex crates have no
 dependencies. The workspace targets Rust 1.88 or newer and is available
 as a Git dependency.
 
+## Try it in a Rust project
+
+Add only the crates you use to `Cargo.toml`. This example pins a tested
+revision. Keep the same revision for all `go-compat-*` dependencies so
+that shared types come from a single copy of each crate.
+
+```toml
+[dependencies]
+go-compat-json = { git = "https://github.com/iqlusioninc/go-compat-rs", rev = "72ce21a04e5753a4b1ab186992e528eed15e280e" }
+```
+
+Save the following as `src/main.rs` and run `cargo run`. Building a
+consumer requires Rust and Cargo. The reference generators use Go.
+
+```rust
+fn main() -> Result<(), String> {
+    let input = br#"{"z":1,"a":"<","z":2.0}"#;
+    let output = go_compat_json::normalize(input)?;
+    assert_eq!(output, r#"{"a":"\u003c","z":2}"#);
+    Ok(())
+}
+```
+
 ## Choose the representation before decoding
 
 A protocol that forwards the input verbatim can use `decode::parse` and
@@ -26,13 +49,6 @@ its byte spans. A program that decodes into Go's `any` and re-encodes it
 can use `normalize`. That path converts numbers to binary64, keeps the
 last value of each duplicate key, sorts the keys and applies Go escaping.
 Typed integers beyond 53 bits can lose precision on this path.
-
-```rust
-use go_compat_json::normalize;
-
-let input = br#"{"z":1,"a":"<","z":2.0}"#;
-assert_eq!(normalize(input).as_deref(), Ok(r#"{"a":"\u003c","z":2}"#));
-```
 
 For raw Go string bytes, `encode_string` writes one replacement escape
 per invalid byte. To find a single document in a stream, `decode::first_value`
@@ -80,7 +96,9 @@ exercises both grammars.
 Go strings can contain invalid UTF-8. Call `from_go_bytes` when a Rust API
 requires a string and `to_go_bytes` to recover the original bytes. For
 Go-style string literals, `quote_bytes` accepts a byte slice directly.
-The string crate regenerates its fold and print tables from Go in CI.
+`uppercase_bytes` applies simple uppercase directly to raw bytes.
+The string crate regenerates its fold, uppercase and print tables from
+Go in CI.
 
 ## Choose the compiler target explicitly
 
@@ -98,10 +116,18 @@ assert_eq!(f64_to_i64(f64::INFINITY), i64::MIN);
 
 ## Verify the implementations
 
-`cargo test --workspace --locked` runs offline comparisons once the Rust
+`cargo test --workspace --all-features --locked` runs the fixture comparisons once the Rust
 dependencies are available. On amd64, `bash conformance/check.sh` also
 runs the pinned Go toolchain and compares its output with every reference
 file. It leaves the checked-in files intact.
+
+CI also compiles all library features for a bare-metal ARM target.
+To repeat that check with Rust 1.88, run the following commands.
+
+```sh
+rustup target add thumbv7em-none-eabi --toolchain 1.88.0
+cargo +1.88.0 check --locked --workspace --lib --all-features --target thumbv7em-none-eabi
+```
 
 For a larger deterministic compiler comparison, run these commands from
 the repository root on amd64.
