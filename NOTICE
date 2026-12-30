@@ -14,3 +14,6 @@ crates/strings/NOTICE for sources and additional data licenses.
 
 The integer scanner adapts code from iqlusioninc/cosmos-sdk-rs and
 celestiaorg/celestia-rs under Apache-2.0 OR MIT. See crates/big/NOTICE.
+
+The duration parser and formatter use Go standard library behavior.
+See crates/time/NOTICE and crates/time/LICENSE-GO for attribution.

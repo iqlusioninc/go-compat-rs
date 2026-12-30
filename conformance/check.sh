@@ -10,6 +10,7 @@ go run conformance/big/main.go | cmp - crates/big/tests/fixtures/set-string.tsv
 go run conformance/gc/main.go | cmp - crates/gc/tests/fixtures/amd64.tsv
 go run conformance/strings/main.go | cmp - crates/strings/tests/fixtures/go.tsv
 go run conformance/strings/main.go --tables | cmp - crates/strings/src/fold.rs
+bash conformance/time/check.sh
 go run conformance/json/main.go | cmp - crates/json/tests/fixtures/go.tsv
 for topic in bytes fields float normalize scan; do
     go run "conformance/json/$topic/main.go" | cmp - "crates/json/tests/fixtures/$topic.tsv"
