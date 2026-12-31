@@ -17,8 +17,13 @@ in [conformance](conformance) record reference results for the Rust tests.
 | [`go-compat-net`](crates/net) | Splitting a host and port into borrowed text or raw bytes with Go diagnostics | Go 1.26.10 `net.SplitHostPort` |
 | [`go-compat-url`](crates/url) | Escaping path segments and query components and decoding them into raw bytes | Go 1.26.10 `net/url` |
 | [`go-compat-time`](crates/time) | Parsing durations and RFC 3339 timestamps, formatting UTC instants and quoting time errors | Go 1.26.10 `time.ParseDuration`, `time.Parse`, `time.Time.Format` and `String` |
+| [`go-compat-sync`](crates/sync) | Waiting for groups of tasks, running an initializer once, and signaling a condition | Go 1.26.10 `sync.WaitGroup`, `Once` and `Cond` |
+| [`go-compat-channel`](crates/channel) | Rendezvous, bounded queues, explicit close and selection across different value types | Go 1.26.10 channels and `select` |
+| [`go-compat-context`](crates/context) | Propagating cancellation, deadlines and causes through a tree | Go 1.26.10 `context` |
+| [`go-compat-timer`](crates/timer) | Resetting timers and tickers and receiving scheduled timestamps | Go 1.26.10 `time` with `asynctimerchan=0` |
 
-All crates support `no_std`. JSON, strings, time formatting, URL encoding,
+The four concurrency crates use `std`. All other crates support `no_std`.
+JSON, strings, time formatting, URL encoding,
 base64 and hex decoding, arbitrary precision integers and formatting `strconv` errors
 need `alloc`. The compiler, binary, net, base64 and hex crates have no runtime dependencies.
 The workspace targets Rust 1.88 or newer and is available as a Git dependency.
@@ -44,6 +49,42 @@ fn main() -> Result<(), String> {
     assert_eq!(output, r#"{"a":"\u003c","z":2}"#);
     Ok(())
 }
+```
+
+## Port concurrent code
+
+Use a [`WaitGroup`](crates/sync/src/lib.rs) to join work started on
+Rust threads. Register a `task()` guard **before** starting each thread
+and move it into the worker. Dropping it signals completion, even when
+the worker unwinds. `Once` records completion after a panic. `Cond::wait`
+takes a `LockGuard` and returns with the same lock held.
+
+A [`Channel`](crates/channel/src/lib.rs) of capacity zero needs a matching
+peer. `Channel::nil()` disables a case. Keep an explicit owner of `close()`
+because dropping a handle leaves the channel open. Receive returns `None`
+once a closed buffer drains. Invalid sends and closes return errors.
+[`Select`](crates/channel/src/select.rs) chooses among ready cases in
+random order. The order of individual thread wakeups can differ from Go.
+
+[`Context`](crates/context/src/lib.rs) propagates the first cancellation
+cause. Cancel derived contexts when their work ends to release timers.
+[`Timer` and `Ticker`](crates/timer/src/lib.rs) use signed nanosecond
+delays. Their timestamps are relative to a monotonic clock. A
+`ManualClock` lets tests advance time without sleeping.
+
+Blocking APIs work on ordinary Rust threads. Each concurrency crate
+offers a `tokio` feature for async waits. When racing a receive
+against cancellation, use `Select::start` and await `Pending::ready`.
+`Pending::cancel` returns any result committed before cancellation.
+Dropping a future after a match can discard that result.
+
+Enable the `channel` feature on `go-compat-context` and import
+`SelectContextExt` to put `.done(&ctx, ...)` in the same selection as
+your sends and receives. A [worker example](crates/context/examples/worker.rs)
+combines all four crates on ordinary threads.
+
+```sh
+cargo run --locked -p go-compat-context --features channel --example worker
 ```
 
 ## Parse query values with Go rules
@@ -271,12 +312,21 @@ runs the pinned Go toolchain and checks the amd64 and portable fixtures.
 A separate arm64 job regenerates the arm64 compiler results. Neither job
 overwrites the checked-in files.
 
-CI also compiles all library features for a bare-metal ARM target.
+CI runs the concurrency tests with and without Tokio. The
+[channels](conformance/channel), [contexts](conformance/context),
+[synchronization](conformance/sync) and [timers](conformance/timer)
+comparisons use `testing/synctest` to control blocked goroutines and
+advance virtual time for repeatable outcomes.
+
+CI also compiles all features of the `no_std` crates for bare-metal ARM.
 To repeat that check with Rust 1.88, run the following commands.
 
 ```sh
 rustup target add thumbv7em-none-eabi --toolchain 1.88.0
-cargo +1.88.0 check --locked --workspace --lib --all-features --target thumbv7em-none-eabi
+cargo +1.88.0 check --locked --workspace --lib --all-features \
+  --exclude go-compat-channel --exclude go-compat-context \
+  --exclude go-compat-sync --exclude go-compat-timer \
+  --target thumbv7em-none-eabi
 ```
 
 For a larger deterministic compiler comparison, run these commands from

@@ -1,0 +1,21 @@
+background	-	nil	-	-
+todo	-	nil	-	-
+child-pending	-	open	-	-
+child-first	-	closed	context canceled	child cause
+parent-canceled	-	closed	context canceled	parent cause
+sibling-inherits	-	closed	context canceled	parent cause
+late-child	-	closed	context canceled	parent cause
+detached	-	nil	-	-
+default-cause	-	closed	context canceled	context canceled
+immediate-deadline	now	closed	context deadline exceeded	deadline cause
+zero-timeout	now	closed	context deadline exceeded	context deadline exceeded
+deadline-parent	one-hour	open	-	-
+deadline-inherited	one-hour	open	-	-
+deadline-earlier	now	closed	context deadline exceeded	context deadline exceeded
+deadline-manual-cancel	one-hour	closed	context canceled	context canceled
+deadline-cancel-propagates	one-hour	closed	context canceled	context canceled
+deadline-detached	-	nil	-	-
+canceled-parent-before-deadline	now	closed	context canceled	context canceled
+canceled-parent-with-earlier-deadline	one-hour	closed	context canceled	context canceled
+timer-triggered	one-millisecond	closed	context deadline exceeded	timer cause
+timer-propagates	one-millisecond	closed	context deadline exceeded	timer cause

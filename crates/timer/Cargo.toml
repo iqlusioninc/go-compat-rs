@@ -1,0 +1,21 @@
+[package]
+name = "go-compat-timer"
+description = "Go-compatible timers and tickers with blocking and optional Tokio receivers."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[features]
+tokio = ["dep:tokio"]
+
+[dependencies]
+tokio = { workspace = true, optional = true, features = ["time", "sync"] }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["rt", "time"] }
+
+[lints]
+workspace = true

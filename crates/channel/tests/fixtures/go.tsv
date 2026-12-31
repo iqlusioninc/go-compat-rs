@@ -1,0 +1,156 @@
+capacity	trace	cap	results
+-1	sss	0	full:0,full:0,full:0
+0	sss	0	full:0,full:0,full:0
+1	sss	1	sent:1,full:1,full:1
+2	sss	2	sent:1,sent:2,full:2
+5	sss	5	sent:1,sent:2,sent:3
+-1	ssr	0	full:0,full:0,empty:0
+0	ssr	0	full:0,full:0,empty:0
+1	ssr	1	sent:1,full:1,0:0
+2	ssr	2	sent:1,sent:2,0:1
+5	ssr	5	sent:1,sent:2,0:1
+-1	ssc	0	full:0,full:0,close of nil channel:0
+0	ssc	0	full:0,full:0,close:0
+1	ssc	1	sent:1,full:1,close:1
+2	ssc	2	sent:1,sent:2,close:2
+5	ssc	5	sent:1,sent:2,close:2
+-1	srs	0	full:0,empty:0,full:0
+0	srs	0	full:0,empty:0,full:0
+1	srs	1	sent:1,0:0,sent:1
+2	srs	2	sent:1,0:0,sent:1
+5	srs	5	sent:1,0:0,sent:1
+-1	srr	0	full:0,empty:0,empty:0
+0	srr	0	full:0,empty:0,empty:0
+1	srr	1	sent:1,0:0,empty:0
+2	srr	2	sent:1,0:0,empty:0
+5	srr	5	sent:1,0:0,empty:0
+-1	src	0	full:0,empty:0,close of nil channel:0
+0	src	0	full:0,empty:0,close:0
+1	src	1	sent:1,0:0,close:0
+2	src	2	sent:1,0:0,close:0
+5	src	5	sent:1,0:0,close:0
+-1	scs	0	full:0,close of nil channel:0,full:0
+0	scs	0	full:0,close:0,send on closed channel:0
+1	scs	1	sent:1,close:1,send on closed channel:1
+2	scs	2	sent:1,close:1,send on closed channel:1
+5	scs	5	sent:1,close:1,send on closed channel:1
+-1	scr	0	full:0,close of nil channel:0,empty:0
+0	scr	0	full:0,close:0,closed:0
+1	scr	1	sent:1,close:1,0:0
+2	scr	2	sent:1,close:1,0:0
+5	scr	5	sent:1,close:1,0:0
+-1	scc	0	full:0,close of nil channel:0,close of nil channel:0
+0	scc	0	full:0,close:0,close of closed channel:0
+1	scc	1	sent:1,close:1,close of closed channel:1
+2	scc	2	sent:1,close:1,close of closed channel:1
+5	scc	5	sent:1,close:1,close of closed channel:1
+-1	rss	0	empty:0,full:0,full:0
+0	rss	0	empty:0,full:0,full:0
+1	rss	1	empty:0,sent:1,full:1
+2	rss	2	empty:0,sent:1,sent:2
+5	rss	5	empty:0,sent:1,sent:2
+-1	rsr	0	empty:0,full:0,empty:0
+0	rsr	0	empty:0,full:0,empty:0
+1	rsr	1	empty:0,sent:1,1:0
+2	rsr	2	empty:0,sent:1,1:0
+5	rsr	5	empty:0,sent:1,1:0
+-1	rsc	0	empty:0,full:0,close of nil channel:0
+0	rsc	0	empty:0,full:0,close:0
+1	rsc	1	empty:0,sent:1,close:1
+2	rsc	2	empty:0,sent:1,close:1
+5	rsc	5	empty:0,sent:1,close:1
+-1	rrs	0	empty:0,empty:0,full:0
+0	rrs	0	empty:0,empty:0,full:0
+1	rrs	1	empty:0,empty:0,sent:1
+2	rrs	2	empty:0,empty:0,sent:1
+5	rrs	5	empty:0,empty:0,sent:1
+-1	rrr	0	empty:0,empty:0,empty:0
+0	rrr	0	empty:0,empty:0,empty:0
+1	rrr	1	empty:0,empty:0,empty:0
+2	rrr	2	empty:0,empty:0,empty:0
+5	rrr	5	empty:0,empty:0,empty:0
+-1	rrc	0	empty:0,empty:0,close of nil channel:0
+0	rrc	0	empty:0,empty:0,close:0
+1	rrc	1	empty:0,empty:0,close:0
+2	rrc	2	empty:0,empty:0,close:0
+5	rrc	5	empty:0,empty:0,close:0
+-1	rcs	0	empty:0,close of nil channel:0,full:0
+0	rcs	0	empty:0,close:0,send on closed channel:0
+1	rcs	1	empty:0,close:0,send on closed channel:0
+2	rcs	2	empty:0,close:0,send on closed channel:0
+5	rcs	5	empty:0,close:0,send on closed channel:0
+-1	rcr	0	empty:0,close of nil channel:0,empty:0
+0	rcr	0	empty:0,close:0,closed:0
+1	rcr	1	empty:0,close:0,closed:0
+2	rcr	2	empty:0,close:0,closed:0
+5	rcr	5	empty:0,close:0,closed:0
+-1	rcc	0	empty:0,close of nil channel:0,close of nil channel:0
+0	rcc	0	empty:0,close:0,close of closed channel:0
+1	rcc	1	empty:0,close:0,close of closed channel:0
+2	rcc	2	empty:0,close:0,close of closed channel:0
+5	rcc	5	empty:0,close:0,close of closed channel:0
+-1	css	0	close of nil channel:0,full:0,full:0
+0	css	0	close:0,send on closed channel:0,send on closed channel:0
+1	css	1	close:0,send on closed channel:0,send on closed channel:0
+2	css	2	close:0,send on closed channel:0,send on closed channel:0
+5	css	5	close:0,send on closed channel:0,send on closed channel:0
+-1	csr	0	close of nil channel:0,full:0,empty:0
+0	csr	0	close:0,send on closed channel:0,closed:0
+1	csr	1	close:0,send on closed channel:0,closed:0
+2	csr	2	close:0,send on closed channel:0,closed:0
+5	csr	5	close:0,send on closed channel:0,closed:0
+-1	csc	0	close of nil channel:0,full:0,close of nil channel:0
+0	csc	0	close:0,send on closed channel:0,close of closed channel:0
+1	csc	1	close:0,send on closed channel:0,close of closed channel:0
+2	csc	2	close:0,send on closed channel:0,close of closed channel:0
+5	csc	5	close:0,send on closed channel:0,close of closed channel:0
+-1	crs	0	close of nil channel:0,empty:0,full:0
+0	crs	0	close:0,closed:0,send on closed channel:0
+1	crs	1	close:0,closed:0,send on closed channel:0
+2	crs	2	close:0,closed:0,send on closed channel:0
+5	crs	5	close:0,closed:0,send on closed channel:0
+-1	crr	0	close of nil channel:0,empty:0,empty:0
+0	crr	0	close:0,closed:0,closed:0
+1	crr	1	close:0,closed:0,closed:0
+2	crr	2	close:0,closed:0,closed:0
+5	crr	5	close:0,closed:0,closed:0
+-1	crc	0	close of nil channel:0,empty:0,close of nil channel:0
+0	crc	0	close:0,closed:0,close of closed channel:0
+1	crc	1	close:0,closed:0,close of closed channel:0
+2	crc	2	close:0,closed:0,close of closed channel:0
+5	crc	5	close:0,closed:0,close of closed channel:0
+-1	ccs	0	close of nil channel:0,close of nil channel:0,full:0
+0	ccs	0	close:0,close of closed channel:0,send on closed channel:0
+1	ccs	1	close:0,close of closed channel:0,send on closed channel:0
+2	ccs	2	close:0,close of closed channel:0,send on closed channel:0
+5	ccs	5	close:0,close of closed channel:0,send on closed channel:0
+-1	ccr	0	close of nil channel:0,close of nil channel:0,empty:0
+0	ccr	0	close:0,close of closed channel:0,closed:0
+1	ccr	1	close:0,close of closed channel:0,closed:0
+2	ccr	2	close:0,close of closed channel:0,closed:0
+5	ccr	5	close:0,close of closed channel:0,closed:0
+-1	ccc	0	close of nil channel:0,close of nil channel:0,close of nil channel:0
+0	ccc	0	close:0,close of closed channel:0,close of closed channel:0
+1	ccc	1	close:0,close of closed channel:0,close of closed channel:0
+2	ccc	2	close:0,close of closed channel:0,close of closed channel:0
+5	ccc	5	close:0,close of closed channel:0,close of closed channel:0
+-1	sssrscrrrr	0	full:0,full:0,full:0,empty:0,full:0,close of nil channel:0,empty:0,empty:0,empty:0,empty:0
+0	sssrscrrrr	0	full:0,full:0,full:0,empty:0,full:0,close:0,closed:0,closed:0,closed:0,closed:0
+1	sssrscrrrr	1	sent:1,full:1,full:1,0:0,sent:1,close:1,4:0,closed:0,closed:0,closed:0
+2	sssrscrrrr	2	sent:1,sent:2,full:2,0:1,sent:2,close:2,1:1,4:0,closed:0,closed:0
+5	sssrscrrrr	5	sent:1,sent:2,sent:3,0:2,sent:3,close:3,1:2,2:1,4:0,closed:0
+-1	sssssrsrrsrrcrrrr	0	full:0,full:0,full:0,full:0,full:0,empty:0,full:0,empty:0,empty:0,full:0,empty:0,empty:0,close of nil channel:0,empty:0,empty:0,empty:0,empty:0
+0	sssssrsrrsrrcrrrr	0	full:0,full:0,full:0,full:0,full:0,empty:0,full:0,empty:0,empty:0,full:0,empty:0,empty:0,close:0,closed:0,closed:0,closed:0,closed:0
+1	sssssrsrrsrrcrrrr	1	sent:1,full:1,full:1,full:1,full:1,0:0,sent:1,6:0,empty:0,sent:1,9:0,empty:0,close:0,closed:0,closed:0,closed:0,closed:0
+2	sssssrsrrsrrcrrrr	2	sent:1,sent:2,full:2,full:2,full:2,0:1,sent:2,1:1,6:0,sent:1,9:0,empty:0,close:0,closed:0,closed:0,closed:0,closed:0
+5	sssssrsrrsrrcrrrr	5	sent:1,sent:2,sent:3,sent:4,sent:5,0:4,sent:5,1:4,2:3,sent:4,3:3,4:2,close:2,6:1,9:0,closed:0,closed:0
+-1	rscrcsrs	0	empty:0,full:0,close of nil channel:0,empty:0,close of nil channel:0,full:0,empty:0,full:0
+0	rscrcsrs	0	empty:0,full:0,close:0,closed:0,close of closed channel:0,send on closed channel:0,closed:0,send on closed channel:0
+1	rscrcsrs	1	empty:0,sent:1,close:1,1:0,close of closed channel:0,send on closed channel:0,closed:0,send on closed channel:0
+2	rscrcsrs	2	empty:0,sent:1,close:1,1:0,close of closed channel:0,send on closed channel:0,closed:0,send on closed channel:0
+5	rscrcsrs	5	empty:0,sent:1,close:1,1:0,close of closed channel:0,send on closed channel:0,closed:0,send on closed channel:0
+0	select	0	42,false
+1	refill	1	1,full,2,3
+1	close-send	1	send on closed channel,5,closed
+0	close-mixed	0	true,0,false
+0	close-recv	0	false,false,false

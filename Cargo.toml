@@ -1,6 +1,25 @@
 [workspace]
 resolver = "3"
-members = ["crates/base64", "crates/big", "crates/binary", "crates/gc", "crates/hex", "crates/json", "crates/net", "crates/strconv", "crates/strings", "crates/time", "crates/url"]
+members = [
+    "crates/base64",
+    "crates/big",
+    "crates/binary",
+    "crates/channel",
+    "crates/context",
+    "crates/gc",
+    "crates/hex",
+    "crates/json",
+    "crates/net",
+    "crates/strconv",
+    "crates/strings",
+    "crates/sync",
+    "crates/time",
+    "crates/timer",
+    "crates/url",
+]
+
+[workspace.dependencies]
+tokio = { version = "1.52", default-features = false }
 
 [workspace.package]
 version = "0.1.0"

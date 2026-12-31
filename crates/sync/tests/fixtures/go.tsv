@@ -1,0 +1,6 @@
+waitgroup	generation-0	2
+waitgroup	generation-1	4
+once	panic-publication	1
+cond	early-signal	0
+cond	signal	1
+cond	broadcast	3

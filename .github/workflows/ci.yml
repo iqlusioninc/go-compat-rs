@@ -46,8 +46,21 @@ jobs:
       - run: bash conformance/check.sh
       - run: cargo clippy --locked --workspace --all-features --all-targets -- -D warnings
       - run: cargo test --locked -p go-compat-json --no-default-features
+      - name: Test concurrency crates without Tokio
+        run: >-
+          cargo test --locked --no-default-features
+          -p go-compat-channel -p go-compat-context -p go-compat-sync -p go-compat-timer
+      - name: Exercise context selection on ordinary threads
+        run: |
+          cargo test --locked -p go-compat-context --features channel --test select
+          cargo run --locked -p go-compat-context --features channel --example worker
       - run: cargo test --locked --workspace --all-features
       - run: cargo doc --locked --workspace --all-features --no-deps
       - run: rustup toolchain install 1.88.0 --profile minimal --target thumbv7em-none-eabi
-      - run: cargo +1.88.0 check --locked --workspace --lib --all-features --target thumbv7em-none-eabi
+      - name: Compile the no_std crates on bare metal
+        run: >-
+          cargo +1.88.0 check --locked --workspace --lib --all-features
+          --exclude go-compat-channel --exclude go-compat-context
+          --exclude go-compat-sync --exclude go-compat-timer
+          --target thumbv7em-none-eabi
       - run: cargo +1.88.0 test --locked --workspace --all-features
