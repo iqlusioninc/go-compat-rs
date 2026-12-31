@@ -36,7 +36,7 @@ that shared types come from a single copy of each crate.
 
 ```toml
 [dependencies]
-go-compat-json = { git = "https://github.com/iqlusioninc/go-compat-rs", rev = "31d0759ed0ed23757477954804e1573ead7d0eee" }
+go-compat-json = { git = "https://github.com/iqlusioninc/go-compat-rs", rev = "446e720e55e5c950daef665c153f01e9ab5405b9" }
 ```
 
 Save the following as `src/main.rs` and run `cargo run`. Building a
@@ -80,8 +80,25 @@ Dropping a future after a match can discard that result.
 
 Enable the `channel` feature on `go-compat-context` and import
 `SelectContextExt` to put `.done(&ctx, ...)` in the same selection as
-your sends and receives. A [worker example](crates/context/examples/worker.rs)
-combines all four crates on ordinary threads.
+your sends and receives. The [threaded worker](crates/context/examples/worker.rs)
+uses all four crates. To try it in your own Rust project, add these
+entries under `[dependencies]`, copy the worker to `src/main.rs` and
+run `cargo run`.
+
+```toml
+go-compat-channel = { git = "https://github.com/iqlusioninc/go-compat-rs", rev = "446e720e55e5c950daef665c153f01e9ab5405b9" }
+go-compat-context = { git = "https://github.com/iqlusioninc/go-compat-rs", rev = "446e720e55e5c950daef665c153f01e9ab5405b9", features = ["channel"] }
+go-compat-sync = { git = "https://github.com/iqlusioninc/go-compat-rs", rev = "446e720e55e5c950daef665c153f01e9ab5405b9" }
+go-compat-timer = { git = "https://github.com/iqlusioninc/go-compat-rs", rev = "446e720e55e5c950daef665c153f01e9ab5405b9" }
+```
+
+The ticker schedules three jobs. Each send waits for the worker to take
+the job. Cancellation then releases the worker from its next receive,
+and the task guard signals completion. See the
+[Tokio version](crates/context/README.md#run-a-worker-on-tokio)
+for the same handoff on a single runtime thread.
+
+From this repository, run the threaded example directly.
 
 ```sh
 cargo run --locked -p go-compat-context --features channel --example worker
@@ -93,9 +110,9 @@ This standalone example combines three crates. Add them under
 `[dependencies]` in a Rust 2024 project and run the example as `src/main.rs`.
 
 ```toml
-go-compat-strconv = { git = "https://github.com/iqlusioninc/go-compat-rs", rev = "31d0759ed0ed23757477954804e1573ead7d0eee" }
-go-compat-time = { git = "https://github.com/iqlusioninc/go-compat-rs", rev = "31d0759ed0ed23757477954804e1573ead7d0eee" }
-go-compat-url = { git = "https://github.com/iqlusioninc/go-compat-rs", rev = "31d0759ed0ed23757477954804e1573ead7d0eee" }
+go-compat-strconv = { git = "https://github.com/iqlusioninc/go-compat-rs", rev = "446e720e55e5c950daef665c153f01e9ab5405b9" }
+go-compat-time = { git = "https://github.com/iqlusioninc/go-compat-rs", rev = "446e720e55e5c950daef665c153f01e9ab5405b9" }
+go-compat-url = { git = "https://github.com/iqlusioninc/go-compat-rs", rev = "446e720e55e5c950daef665c153f01e9ab5405b9" }
 ```
 
 ```rust
@@ -233,7 +250,7 @@ Add the string crate under `[dependencies]`. This example trims two kinds
 of Unicode space and preserves the invalid byte inside the field.
 
 ```toml
-go-compat-strings = { git = "https://github.com/iqlusioninc/go-compat-rs", rev = "31d0759ed0ed23757477954804e1573ead7d0eee" }
+go-compat-strings = { git = "https://github.com/iqlusioninc/go-compat-rs", rev = "446e720e55e5c950daef665c153f01e9ab5405b9" }
 ```
 
 ```rust
@@ -287,7 +304,7 @@ Add the compiler crate under `[dependencies]` to run both conversions
 on the same machine.
 
 ```toml
-go-compat-gc = { git = "https://github.com/iqlusioninc/go-compat-rs", rev = "31d0759ed0ed23757477954804e1573ead7d0eee" }
+go-compat-gc = { git = "https://github.com/iqlusioninc/go-compat-rs", rev = "446e720e55e5c950daef665c153f01e9ab5405b9" }
 ```
 
 ```rust
