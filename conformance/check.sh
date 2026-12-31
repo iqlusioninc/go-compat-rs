@@ -10,6 +10,14 @@ go run conformance/base64/main.go | cmp - crates/base64/tests/fixtures/decode.ts
 go run conformance/big/main.go | cmp - crates/big/tests/fixtures/set-string.tsv
 go run conformance/binary/main.go | cmp - crates/binary/tests/fixtures/varint.tsv
 go run conformance/binary/stream/main.go | cmp - crates/binary/tests/fixtures/read-varint.tsv
+# synctest supplies a private virtual clock. Pick Go 1.23+ timer semantics
+# explicitly even when the caller has set GODEBUG for an older application.
+for package in channel context sync timer; do
+    prefix="$package-fixture"$'\t'
+    GODEBUG=asynctimerchan=0 go test -count=1 -v "conformance/$package/main_test.go" \
+        | sed -n "s/^$prefix//p" \
+        | cmp - "crates/$package/tests/fixtures/go.tsv"
+done
 go run conformance/gc/main.go | cmp - crates/gc/tests/fixtures/amd64.tsv
 go run conformance/hex/main.go | cmp - crates/hex/tests/fixtures/decode.tsv
 go run conformance/net/main.go | cmp - crates/net/tests/fixtures/host-port.tsv

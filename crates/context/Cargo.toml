@@ -1,0 +1,28 @@
+[package]
+name = "go-compat-context"
+description = "Go-style cancellation trees, deadlines, and cancellation causes."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[features]
+channel = ["dep:go-compat-channel"]
+tokio = ["dep:go-compat-sync", "go-compat-channel?/tokio"]
+
+[dependencies]
+go-compat-channel = { path = "../channel", optional = true }
+go-compat-sync = { path = "../sync", optional = true, features = ["tokio"] }
+
+[dev-dependencies]
+go-compat-sync = { path = "../sync" }
+go-compat-timer = { path = "../timer" }
+
+[[example]]
+name = "worker"
+required-features = ["channel"]
+
+[lints]
+workspace = true

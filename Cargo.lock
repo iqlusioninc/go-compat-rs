@@ -15,6 +15,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "72b3254f16251a8381aa12e40e3c4d2f0199f8c6508fbecb9d91f575e0fbb8c6"
 
 [[package]]
+name = "fastrand"
+version = "2.5.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "da7c62ceae207dd37ea5b845da6a0696c799f85e97da1ab5b7910be3c1c80223"
+
+[[package]]
 name = "go-compat-base64"
 version = "0.1.0"
 dependencies = [
@@ -31,6 +37,23 @@ dependencies = [
 [[package]]
 name = "go-compat-binary"
 version = "0.1.0"
+
+[[package]]
+name = "go-compat-channel"
+version = "0.1.0"
+dependencies = [
+ "fastrand",
+ "tokio",
+]
+
+[[package]]
+name = "go-compat-context"
+version = "0.1.0"
+dependencies = [
+ "go-compat-channel",
+ "go-compat-sync",
+ "go-compat-timer",
+]
 
 [[package]]
 name = "go-compat-gc"
@@ -68,8 +91,22 @@ name = "go-compat-strings"
 version = "0.1.0"
 
 [[package]]
+name = "go-compat-sync"
+version = "0.1.0"
+dependencies = [
+ "tokio",
+]
+
+[[package]]
 name = "go-compat-time"
 version = "0.1.0"
+
+[[package]]
+name = "go-compat-timer"
+version = "0.1.0"
+dependencies = [
+ "tokio",
+]
 
 [[package]]
 name = "go-compat-url"
@@ -123,6 +160,12 @@ checksum = "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841"
 dependencies = [
  "autocfg",
 ]
+
+[[package]]
+name = "pin-project-lite"
+version = "0.2.19"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
 
 [[package]]
 name = "proc-macro2"
@@ -193,6 +236,15 @@ dependencies = [
  "proc-macro2",
  "quote",
  "unicode-ident",
+]
+
+[[package]]
+name = "tokio"
+version = "1.55.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a24fcb985fb3225094813ef0a31bf46ac93c9cae3c875f0930cf111b55c347ec"
+dependencies = [
+ "pin-project-lite",
 ]
 
 [[package]]
